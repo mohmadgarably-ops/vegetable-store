@@ -8,7 +8,7 @@
   "lng": 29.591789
  },
  "fee": {
-  "base": 20,
+  "base": 25,
   "firstKm": 0,
   "perKm": 7,
   "maxKm": 20,
