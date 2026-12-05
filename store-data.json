@@ -4,8 +4,8 @@
  "closed": false,
  "logo": "img/579a07858d28a20dd1de557d.png",
  "store": {
-  "lat": 30.8686127,
-  "lng": 29.5918304
+  "lat": 30.868645,
+  "lng": 29.591789
  },
  "fee": {
   "base": 30,
@@ -18,106 +18,72 @@
   {
    "n": "خضار",
    "e": "🥬",
-   "img": "img/a04d88180599869ee74dc1d1.jpg"
+   "img": "img/a63e352e1b97e566f201be9c.jpg"
   },
   {
    "n": "فواكه",
    "e": "🍎",
-   "img": "img/93fb5fc450db876a5ff4cf2a.jpg"
+   "img": "img/f14e0adc7580843edaaa5b87.jpg"
   },
   {
    "n": "ورقيات وأعشاب",
    "e": "🌿",
-   "img": "img/de69e8aa6eb318c3ce6fe90d.jpg"
+   "img": "img/cc39520ae193e5ebebfd38b9.jpg"
   },
   {
    "n": "بلح وتمور",
    "e": "🥕",
-   "img": "img/09b256dcf26de8eda8552c0c.jpg"
+   "img": "img/a17d6811fe6401ce57654678.jpg"
   }
  ],
  "banners": [
   {
-   "img": "img/83d9750eeb8240055c3c2b3d.jpg",
+   "img": "img/f6c0fe6092199fbb1a09d814.jpg",
    "link": "عروض"
   },
   {
-   "img": "img/23918784121e68459471be1a.jpg",
+   "img": "img/a77ae710dac6c3385a68fc3b.jpg",
    "link": "عروض"
   },
   {
-   "img": "img/2134178651ba640798544c1b.jpg",
+   "img": "img/1ff04d9f7a4bb68bff3adb87.jpg",
    "link": "عروض"
   },
   {
-   "img": "img/7d01069ef6e6cbd7ff3a8cbb.jpg",
+   "img": "img/4f38b9d449021215e701397e.jpg",
    "link": "عروض"
   },
   {
-   "img": "img/07857d79c1b64a029f59cc8d.jpg",
+   "img": "img/1dca61cff601021bf2ddc3b9.jpg",
    "link": "عروض"
   },
   {
-   "img": "img/b0945c11a7dac29a7732307e.jpg",
+   "img": "img/67bf71befaedc85b1e40b2e7.jpg",
+   "link": "عروض"
+  },
+  {
+   "img": "img/e764688e9dfe741e368e825e.jpg",
    "link": "p:i1795467486535"
   },
   {
-   "img": "img/e7bf824b6ae8815e04c6e1ca.jpg",
+   "img": "img/f6c0fe6092199fbb1a09d814.jpg",
    "link": "فواكه"
   },
   {
-   "img": "img/f210bdb666696fa0d79096c4.jpg",
+   "img": "img/99533fc44ec0a4e0d4d1cca8.jpg",
    "link": "عروض"
-  },
-  {
-   "img": "img/83d9750eeb8240055c3c2b3d.jpg",
-   "link": "خضار"
   }
  ],
  "items": [
   {
-   "id": "i1796205021134",
-   "n": "رطب سكري900جرام ",
-   "c": "بلح وتمور",
-   "p": 200,
-   "u": "pc",
-   "s": 1,
-   "v": 1,
-   "img": "img/c83a069f03382dabf32a895a.jpg"
-  },
-  {
-   "id": "i1796204827513",
-   "n": "تمور الطخان  جولد",
-   "c": "بلح وتمور",
-   "p": 85,
-   "u": "kg",
-   "s": 500,
-   "v": 1,
-   "img": "img/ece965c08b5c27ac35126e71.jpg",
-   "w": [
-    500,
-    1000
-   ]
-  },
-  {
-   "id": "i1796122842720",
-   "n": "طبق فراوله",
-   "c": "فواكه",
-   "p": 60,
-   "u": "pc",
-   "s": 1,
-   "v": 1,
-   "img": "img/9e78a5bc04b46a3563b7fb2c.jpg"
-  },
-  {
    "id": "i1796023468889",
    "n": "بسله مفصصه طبق ",
-   "c": "خضار",
+   "c": "بلح وتمور",
    "p": 65,
    "u": "pc",
    "s": 1,
    "v": 1,
-   "img": "img/8cb6bd122283e5919aec0f9c.jpg"
+   "img": "img/ba742767b4acf367b51fd5e4.jpg"
   },
   {
    "id": "i1795985049902",
@@ -127,7 +93,7 @@
    "u": "kg",
    "s": 250,
    "v": 1,
-   "img": "img/44f0d55ca96401ef60f0429c.jpg",
+   "img": "img/6675d33762cffd2c3ea2ac99.jpg",
    "o": 120
   },
   {
@@ -138,7 +104,7 @@
    "u": "kg",
    "s": 500,
    "v": 1,
-   "img": "img/4f6c4708259f19a788e6ad0c.jpg",
+   "img": "img/d0852d175d81347b9032f64a.jpg",
    "w": [
     500,
     1000
@@ -148,11 +114,11 @@
    "id": "i1795819420258",
    "n": "كرنب بلدي",
    "c": "خضار",
-   "p": 40,
+   "p": 30,
    "u": "pc",
    "s": 1,
    "v": 1,
-   "img": "img/5940fdfafe01c0d8660299b2.jpg"
+   "img": "img/d9b09697be7127554d1c2496.jpg"
   },
   {
    "id": "i1795819074913",
@@ -162,7 +128,7 @@
    "u": "kg",
    "s": 500,
    "v": 1,
-   "img": "img/b0d9cf83efab566f69af79ea.jpg",
+   "img": "img/f40614baad95cc9b3470ad25.jpg",
    "w": [
     500,
     1000
@@ -176,7 +142,7 @@
    "u": "kg",
    "s": 500,
    "v": 1,
-   "img": "img/282dd783626c0254e4a776e9.jpg",
+   "img": "img/412c04c464e830f12246ee23.jpg",
    "w": [
     500,
     1000
@@ -190,7 +156,7 @@
    "u": "pc",
    "s": 1,
    "v": 1,
-   "img": "img/3b3bdad6609c83b9a755a0e2.jpg",
+   "img": "img/289db3aa7a82a6061c360e31.jpg",
    "o": 120
   },
   {
@@ -201,7 +167,7 @@
    "u": "pc",
    "s": 1,
    "v": 1,
-   "img": "img/b008c8a7b9ba51ac3f569118.jpg",
+   "img": "img/406a4489079a18f1239c71aa.jpg",
    "o": 120
   },
   {
@@ -212,8 +178,19 @@
    "u": "pc",
    "s": 1,
    "v": 1,
-   "img": "img/d50f021aba9166959138941d.jpg",
+   "img": "img/30ed9b4404db5d4011d5b68a.jpg",
    "o": 110
+  },
+  {
+   "id": "i1795467498920",
+   "n": "2 ك ليمون ",
+   "c": "فواكه",
+   "p": 55,
+   "u": "pc",
+   "s": 1,
+   "v": 1,
+   "img": "img/aac41672c50715080120ece8.jpg",
+   "o": 60
   },
   {
    "id": "i1795467498304",
@@ -223,7 +200,7 @@
    "u": "pc",
    "s": 1,
    "v": 1,
-   "img": "img/ce652a989c3ec1a1039abf91.jpg",
+   "img": "img/5b0f6b3a08d3f2849edfc36d.jpg",
    "o": 170
   },
   {
@@ -234,7 +211,7 @@
    "u": "pc",
    "s": 1,
    "v": 1,
-   "img": "img/483af099cdf0a40fbf985721.jpg",
+   "img": "img/008a5d6c164ed8e8f94997f1.jpg",
    "o": 240
   },
   {
@@ -245,7 +222,7 @@
    "u": "kg",
    "s": 500,
    "v": 2,
-   "img": "img/2dbd1af751f68488810df44f.jpg",
+   "img": "img/81eaae637b90794b8c4d6398.jpg",
    "w": [
     500,
     1000
@@ -259,7 +236,7 @@
    "u": "pc",
    "s": 1,
    "v": 1,
-   "img": "img/ae583a23d44ce697a10304a0.jpg"
+   "img": "img/7365ab0d8d37455dfe902135.jpg"
   },
   {
    "id": "i1795465180823",
@@ -269,7 +246,7 @@
    "u": "pc",
    "s": 1,
    "v": 1,
-   "img": "img/2f998419bca6d19304a34c82.jpg",
+   "img": "img/eb797d176f73de23cc08d916.jpg",
    "o": 210
   },
   {
@@ -280,7 +257,7 @@
    "u": "pc",
    "s": 1,
    "v": 1,
-   "img": "img/45c9af9eda3847efeb699036.jpg",
+   "img": "img/d20848703e0884d3962253f1.jpg",
    "o": 140
   },
   {
@@ -291,7 +268,7 @@
    "u": "pc",
    "s": 1,
    "v": 1,
-   "img": "img/474a6345b329fb34b68dac32.jpg"
+   "img": "img/b1ab0f35926bca1d64562d11.jpg"
   },
   {
    "id": "i1795465168230",
@@ -301,7 +278,7 @@
    "u": "pc",
    "s": 1,
    "v": 1,
-   "img": "img/180b0c9314aa172ab9731e08.jpg"
+   "img": "img/153773b915ce62357aece8c2.jpg"
   },
   {
    "id": "i1795386841025",
@@ -311,20 +288,20 @@
    "u": "kg",
    "s": 1000,
    "v": 1,
-   "img": "img/81b76b96202f12aab71018da.jpg",
+   "img": "img/a7bc107a7d96786febc28c40.jpg",
    "w": [
     1000
    ]
   },
   {
    "id": "i1795386785211",
-   "n": "كوسه مقورا",
+   "n": "كوسخ مقورا ",
    "c": "خضار",
    "p": 39,
    "u": "pc",
    "s": 1,
    "v": 1,
-   "img": "img/77b5549f51cfb8ca32d3cf95.jpg"
+   "img": "img/23a7f4809a342712cd35680f.jpg"
   },
   {
    "id": "i1795386692594",
@@ -334,7 +311,7 @@
    "u": "pc",
    "s": 1,
    "v": 1,
-   "img": "img/5ded0e19fba5a4221d9167d7.jpg"
+   "img": "img/e6be0393f680d79ddbed1c2a.jpg"
   },
   {
    "id": "i1795386647123",
@@ -344,7 +321,7 @@
    "u": "pc",
    "s": 1,
    "v": 1,
-   "img": "img/4c891d1c34b7f72d4d23bb00.jpg"
+   "img": "img/37e1bade5762a26b81aa380c.jpg"
   },
   {
    "id": "i1795386493315",
@@ -354,7 +331,7 @@
    "u": "pc",
    "s": 1,
    "v": 1,
-   "img": "img/29b75fc70ffe81f41e0412ca.jpg"
+   "img": "img/d68e05eb3e3bcd3b2e915f4e.jpg"
   },
   {
    "id": "i1795386443569",
@@ -364,7 +341,7 @@
    "u": "kg",
    "s": 1000,
    "v": 2,
-   "img": "img/c34cff352893530f2e0e69b8.jpg",
+   "img": "img/d1fd4d389e7ef0e429c4678d.jpg",
    "w": [
     1000
    ]
@@ -377,7 +354,7 @@
    "u": "kg",
    "s": 250,
    "v": 2,
-   "img": "img/b6d63043d72dedc9aae352e8.jpg"
+   "img": "img/136b60b3fb02afda80a257d5.jpg"
   },
   {
    "id": "i1795386277754",
@@ -387,7 +364,7 @@
    "u": "pc",
    "s": 1,
    "v": 1,
-   "img": "img/31eed85171af07b6d1ca5997.jpg"
+   "img": "img/baa969f95ce1c6cd08b4467b.jpg"
   },
   {
    "id": "i1795385899042",
@@ -397,7 +374,7 @@
    "u": "kg",
    "s": 500,
    "v": 1,
-   "img": "img/e45eae46cb980941333c8fe5.jpg",
+   "img": "img/58508d662d8bbdd09d83af37.jpg",
    "w": [
     500,
     1000
@@ -411,7 +388,7 @@
    "u": "pc",
    "s": 1,
    "v": 1,
-   "img": "img/c8d727928a04ff4c46be048e.jpg"
+   "img": "img/6bbf07462d10f49a87410195.jpg"
   },
   {
    "id": "i1795385517914",
@@ -421,7 +398,7 @@
    "u": "pc",
    "s": 1,
    "v": 1,
-   "img": "img/345aaa7b47f9b184e0882747.jpg"
+   "img": "img/2cd9e06dbdb0252b69547a8e.jpg"
   },
   {
    "id": "i1795385386147",
@@ -431,7 +408,7 @@
    "u": "pc",
    "s": 1,
    "v": 2,
-   "img": "img/691c33dcc4468e03b8ee0e98.jpg"
+   "img": "img/290234e3efea1def01fb1766.jpg"
   },
   {
    "id": "i1795385013322",
@@ -441,17 +418,17 @@
    "u": "kg",
    "s": 250,
    "v": 1,
-   "img": "img/cf3e46e0f969f2d3757ed6a9.jpg"
+   "img": "img/1007582e65076c5470755d3e.jpg"
   },
   {
    "id": "i1795384704980",
    "n": "فلفل اخضر بارد ",
    "c": "خضار",
-   "p": 25,
+   "p": 20,
    "u": "kg",
    "s": 250,
    "v": 1,
-   "img": "img/b8acf8407208e56fc5c6bace.jpg"
+   "img": "img/30d82a94f56ffc2a43eba254.jpg"
   },
   {
    "id": "i1795353682762",
@@ -461,7 +438,7 @@
    "u": "kg",
    "s": 500,
    "v": 1,
-   "img": "img/469fdbe5e25beb247782ad02.jpg",
+   "img": "img/65d1dd2330ed250746726c37.jpg",
    "w": [
     500,
     1000
@@ -475,7 +452,7 @@
    "u": "kg",
    "s": 250,
    "v": 0,
-   "img": "img/51584ef1387a68f532f4f21e.jpg"
+   "img": "img/344bc4c19ae7fd1fb8266170.jpg"
   },
   {
    "id": "i1795272465241",
@@ -485,7 +462,7 @@
    "u": "kg",
    "s": 250,
    "v": 0,
-   "img": "img/70c4b27f02ca2ed07c715342.jpg"
+   "img": "img/3111e3b2a7d79f21a1484cd6.jpg"
   },
   {
    "id": "i1795272451891",
@@ -495,7 +472,7 @@
    "u": "kg",
    "s": 250,
    "v": 0,
-   "img": "img/06704865db48395b0eca27a4.jpg"
+   "img": "img/2cf9a4b7192ede679bf3cfc5.jpg"
   },
   {
    "id": "i1795272430426",
@@ -505,7 +482,7 @@
    "u": "kg",
    "s": 500,
    "v": 1,
-   "img": "img/26b7386a089470f87f3844f7.jpg",
+   "img": "img/72f54f0bdc78a34d4ee12c7d.jpg",
    "w": [
     500,
     1000
@@ -515,11 +492,11 @@
    "id": "i1795272409962",
    "n": "أفوكادو",
    "c": "فواكه",
-   "p": 220,
+   "p": 250,
    "u": "kg",
    "s": 500,
-   "v": 1,
-   "img": "img/9989a69fec1aeaa97045380d.jpg",
+   "v": 2,
+   "img": "img/3b8338bd4aac7daedfafa0c6.jpg",
    "w": [
     500,
     1000
@@ -529,11 +506,11 @@
    "id": "i1795272391625",
    "n": "جوز الهند",
    "c": "فواكه",
-   "p": 90,
+   "p": 80,
    "u": "pc",
    "s": 1,
    "v": 1,
-   "img": "img/b4471b2e8c763d79cfef9fd8.jpg"
+   "img": "img/ed14b1c3bf3403e951cf2534.jpg"
   },
   {
    "id": "i1795272374513",
@@ -543,7 +520,7 @@
    "u": "kg",
    "s": 250,
    "v": 2,
-   "img": "img/d76a90a725c54dcf16d56c9e.jpg"
+   "img": "img/ab8a32de76c5897477b74a35.jpg"
   },
   {
    "id": "i1795272352485",
@@ -553,7 +530,7 @@
    "u": "kg",
    "s": 250,
    "v": 2,
-   "img": "img/b429963d9efd90553ef911fd.jpg"
+   "img": "img/90c40cfd0773199b9bd673b3.jpg"
   },
   {
    "id": "i1795272323281",
@@ -563,7 +540,7 @@
    "u": "kg",
    "s": 500,
    "v": 1,
-   "img": "img/9d83e84a916f3ccd65ac8896.jpg",
+   "img": "img/7abad7938507f70baaee50d1.jpg",
    "w": [
     500,
     1000
@@ -577,7 +554,7 @@
    "u": "kg",
    "s": 500,
    "v": 1,
-   "img": "img/3c78d49e51d6d6392f9ded3d.jpg",
+   "img": "img/bfc0cf96ba1edb78c53d8f1e.jpg",
    "w": [
     500,
     1000
@@ -591,7 +568,7 @@
    "u": "kg",
    "s": 500,
    "v": 1,
-   "img": "img/8187495341c542bff732d2d8.jpg",
+   "img": "img/4e88f7a963744a45ff6405da.jpg",
    "w": [
     500,
     1000
@@ -599,13 +576,13 @@
   },
   {
    "id": "i1795272249610",
-   "n": "تمر  نهضة سيوة",
+   "n": "تمر",
    "c": "بلح وتمور",
-   "p": 65,
+   "p": 19,
    "u": "kg",
    "s": 250,
-   "v": 1,
-   "img": "img/f60d52c78dd19348094ada43.jpg"
+   "v": 0,
+   "img": "img/37545d85b1aaeb7bdbc5044e.jpg"
   },
   {
    "id": "i1795272224753",
@@ -615,7 +592,7 @@
    "u": "kg",
    "s": 250,
    "v": 1,
-   "img": "img/87590dd63fc360f821efa7b4.jpg"
+   "img": "img/bc3390f5c86f83445ec87116.jpg"
   },
   {
    "id": "i1795272203362",
@@ -625,17 +602,17 @@
    "u": "kg",
    "s": 250,
    "v": 1,
-   "img": "img/9a8c442eb22e2a55c815a04a.jpg"
+   "img": "img/ef8594de254afa996bd9acc0.jpg"
   },
   {
    "id": "i1795272106145",
    "n": "بلح برحي اصفر ",
    "c": "بلح وتمور",
-   "p": 110,
+   "p": 100,
    "u": "kg",
    "s": 250,
-   "v": 1,
-   "img": "img/43dc25f1543c825b3b6edf4e.jpg"
+   "v": 2,
+   "img": "img/8157438b59e04b3e2ec99439.jpg"
   },
   {
    "id": "i1795272090235",
@@ -645,7 +622,7 @@
    "u": "kg",
    "s": 250,
    "v": 1,
-   "img": "img/de7087a99fa43e26c9a04dde.jpg"
+   "img": "img/b5f839ff30c6bda58bbbd065.jpg"
   },
   {
    "id": "i1795272073988",
@@ -655,7 +632,7 @@
    "u": "kg",
    "s": 250,
    "v": 0,
-   "img": "img/93f2aa2c0d95c69d86365cdc.jpg"
+   "img": "img/e137e8bbab280d7ae162a354.jpg"
   },
   {
    "id": "i1795272057113",
@@ -665,7 +642,7 @@
    "u": "kg",
    "s": 250,
    "v": 0,
-   "img": "img/d55a1737fbeb30f30d657af0.jpg"
+   "img": "img/75d45a11dfbbe65b1c6f81ce.jpg"
   },
   {
    "id": "i1795272035332",
@@ -675,7 +652,7 @@
    "u": "kg",
    "s": 250,
    "v": 1,
-   "img": "img/17a6247a03a54891ced4e075.jpg"
+   "img": "img/774b8c975f6dd3eedb1fb8fc.jpg"
   },
   {
    "id": "i1795272018153",
@@ -685,7 +662,7 @@
    "u": "kg",
    "s": 250,
    "v": 0,
-   "img": "img/b21f75af39c3bdeeb0bd075e.jpg"
+   "img": "img/b4d27204e6c9909ed1406705.jpg"
   },
   {
    "id": "i1795271895857",
@@ -695,7 +672,7 @@
    "u": "kg",
    "s": 250,
    "v": 0,
-   "img": "img/b14765db007b63c652caaeab.jpg"
+   "img": "img/3774ba4a546873fd5326ee23.jpg"
   },
   {
    "id": "i1795271876601",
@@ -705,7 +682,7 @@
    "u": "kg",
    "s": 250,
    "v": 0,
-   "img": "img/5e2ed6f19e53c05fc183a7ae.jpg"
+   "img": "img/f502079a05b7bba9b4338e9e.jpg"
   },
   {
    "id": "i1795271858289",
@@ -715,7 +692,7 @@
    "u": "kg",
    "s": 250,
    "v": 0,
-   "img": "img/d19055ff4ca1f9e0cc62834d.jpg"
+   "img": "img/c054289048cbeec40985be1c.jpg"
   },
   {
    "id": "i1795271842521",
@@ -725,7 +702,7 @@
    "u": "kg",
    "s": 250,
    "v": 0,
-   "img": "img/1dbe3fc00d325c04cea0c489.jpg"
+   "img": "img/215495d04d996e694bc3eace.jpg"
   },
   {
    "id": "i1795271817923",
@@ -735,7 +712,7 @@
    "u": "kg",
    "s": 250,
    "v": 0,
-   "img": "img/678d8488545d8675618e5a1b.jpg"
+   "img": "img/75dd6f0f5e71e10af87f6edf.jpg"
   },
   {
    "id": "i1795271791354",
@@ -745,7 +722,7 @@
    "u": "pc",
    "s": 1,
    "v": 1,
-   "img": "img/fc3a89075bde8421823d5f7a.jpg"
+   "img": "img/f7520932ca63e48764e17d59.jpg"
   },
   {
    "id": "i1795271773017",
@@ -755,7 +732,7 @@
    "u": "kg",
    "s": 500,
    "v": 1,
-   "img": "img/bc229c0fa6d9c83ffc823c2a.jpg",
+   "img": "img/208082a9fe810f979ea274cf.jpg",
    "w": [
     500,
     1000
@@ -769,7 +746,7 @@
    "u": "kg",
    "s": 250,
    "v": 2,
-   "img": "img/722110b85c52d511e95d51b7.jpg"
+   "img": "img/05bb107d114d8ea12fe30a78.jpg"
   },
   {
    "id": "i1795271742225",
@@ -779,7 +756,7 @@
    "u": "kg",
    "s": 250,
    "v": 2,
-   "img": "img/f97f627c030b1c134617fa57.jpg"
+   "img": "img/0887605119a9f27ea3ea6d96.jpg"
   },
   {
    "id": "i1795271718050",
@@ -789,7 +766,7 @@
    "u": "kg",
    "s": 250,
    "v": 2,
-   "img": "img/915319bacffdc2d2a822b854.jpg"
+   "img": "img/e60483d8c17d89695e868d0f.jpg"
   },
   {
    "id": "i1795271690273",
@@ -799,7 +776,7 @@
    "u": "kg",
    "s": 250,
    "v": 0,
-   "img": "img/df55258aba2cd48068b950ec.jpg"
+   "img": "img/66bd49f9e6f1a1fe1e2e6ca2.jpg"
   },
   {
    "id": "i1795271629123",
@@ -809,7 +786,7 @@
    "u": "kg",
    "s": 500,
    "v": 1,
-   "img": "img/67514bac917082b522f48374.jpg",
+   "img": "img/526f441964b345965a44f47b.jpg",
    "w": [
     500,
     1000
@@ -823,7 +800,7 @@
    "u": "kg",
    "s": 250,
    "v": 2,
-   "img": "img/98564a6af157f9cfa4ea8720.jpg"
+   "img": "img/fcb029b7be9866fc8253d368.jpg"
   },
   {
    "id": "i1795271580033",
@@ -833,7 +810,7 @@
    "u": "pc",
    "s": 1,
    "v": 2,
-   "img": "img/1c225b45fcdf8c4447b1ea0c.jpg"
+   "img": "img/48108ebccd3541c336c64f69.jpg"
   },
   {
    "id": "i1795271561168",
@@ -843,7 +820,7 @@
    "u": "kg",
    "s": 250,
    "v": 0,
-   "img": "img/9f3629fff4ff2ad6b1bcc376.jpg"
+   "img": "img/e02df63e828abc011fac3813.jpg"
   },
   {
    "id": "i1795271541033",
@@ -853,7 +830,7 @@
    "u": "kg",
    "s": 250,
    "v": 0,
-   "img": "img/06fb0e4ef8cca7b58995e113.jpg"
+   "img": "img/00d06560708e2f1c4fd56e60.jpg"
   },
   {
    "id": "i1795271517657",
@@ -863,7 +840,7 @@
    "u": "kg",
    "s": 250,
    "v": 1,
-   "img": "img/4ad4b32a84dda0d9fd49e2e3.jpg"
+   "img": "img/b13776ace1e639a35c5db93a.jpg"
   },
   {
    "id": "i1795271484993",
@@ -873,7 +850,7 @@
    "u": "kg",
    "s": 250,
    "v": 2,
-   "img": "img/9feb2655263c1d262975a17a.jpg"
+   "img": "img/ac3822cd45541b0d809cdb45.jpg"
   },
   {
    "id": "i1795271348395",
@@ -883,7 +860,7 @@
    "u": "kg",
    "s": 500,
    "v": 1,
-   "img": "img/fac6e8294603d0168a4e9c1f.jpg",
+   "img": "img/beb67e749c379a46524011c0.jpg",
    "w": [
     500,
     1000
@@ -897,7 +874,7 @@
    "u": "kg",
    "s": 500,
    "v": 1,
-   "img": "img/20a5748185ce19847c8b27bb.jpg",
+   "img": "img/1a7316707b40667171977fcf.jpg",
    "w": [
     500,
     1000
@@ -911,7 +888,7 @@
    "u": "kg",
    "s": 250,
    "v": 0,
-   "img": "img/26e6a2138bba1a2de0a99959.jpg"
+   "img": "img/e70c91140fe64a433b4b3e1d.jpg"
   },
   {
    "id": "i1795271286168",
@@ -921,7 +898,7 @@
    "u": "kg",
    "s": 250,
    "v": 0,
-   "img": "img/223e23136577f8af2265dded.jpg"
+   "img": "img/2009c598fcbb158cc40b756b.jpg"
   },
   {
    "id": "i1795271264946",
@@ -930,8 +907,8 @@
    "p": 75,
    "u": "kg",
    "s": 500,
-   "v": 2,
-   "img": "img/15240d487b846a44bceb82ac.jpg",
+   "v": 1,
+   "img": "img/6b0c234c068ab26ddcd1cfd1.jpg",
    "w": [
     500,
     1000
@@ -945,7 +922,7 @@
    "u": "kg",
    "s": 250,
    "v": 0,
-   "img": "img/e6a8b8ef1971b8f75706499c.jpg"
+   "img": "img/1e27eece1b11b7dd532d2cba.jpg"
   },
   {
    "id": "i1795271221465",
@@ -954,8 +931,8 @@
    "p": 35,
    "u": "kg",
    "s": 500,
-   "v": 2,
-   "img": "img/610912456751797f9e235789.jpg",
+   "v": 1,
+   "img": "img/b8d91abbd559b2815bccd0b7.jpg",
    "w": [
     500,
     1000
@@ -969,7 +946,7 @@
    "u": "kg",
    "s": 500,
    "v": 1,
-   "img": "img/f0cd4e24dbf57b6183fdb43e.jpg",
+   "img": "img/ecc968dbbacc9117c2baf8f2.jpg",
    "w": [
     500,
     1000
@@ -983,7 +960,7 @@
    "u": "kg",
    "s": 250,
    "v": 0,
-   "img": "img/99de80717cc3bfd555ea8fd1.jpg"
+   "img": "img/d701be866999701d41293fd0.jpg"
   },
   {
    "id": "i1795271144833",
@@ -993,7 +970,7 @@
    "u": "kg",
    "s": 500,
    "v": 1,
-   "img": "img/639ba6026f4a846c72ff8277.jpg",
+   "img": "img/007648e2ca6dde0d2eb3a2eb.jpg",
    "w": [
     500,
     1000
@@ -1007,7 +984,7 @@
    "u": "kg",
    "s": 500,
    "v": 1,
-   "img": "img/a2c4777d4afbf271aeee6288.jpg",
+   "img": "img/f796caf5833b24470f8c161b.jpg",
    "w": [
     500,
     1000
@@ -1021,7 +998,7 @@
    "u": "kg",
    "s": 500,
    "v": 1,
-   "img": "img/6781d316e19198fedc70195c.jpg",
+   "img": "img/d12d565dee98eccfc596e5ba.jpg",
    "w": [
     500,
     1000
@@ -1035,7 +1012,7 @@
    "u": "kg",
    "s": 500,
    "v": 1,
-   "img": "img/39596a4920ca228ffb7e61bf.jpg",
+   "img": "img/a8de1613b065377ed400eddb.jpg",
    "w": [
     500,
     1000
@@ -1049,7 +1026,7 @@
    "u": "kg",
    "s": 500,
    "v": 1,
-   "img": "img/33ee1feb29c6f341ed124b3a.jpg",
+   "img": "img/b0ba6c3989c9b5ff4b794358.jpg",
    "w": [
     500,
     1000
@@ -1059,11 +1036,11 @@
    "id": "i1795270916832",
    "n": "ليمون",
    "c": "فواكه",
-   "p": 40,
+   "p": 30,
    "u": "kg",
    "s": 250,
    "v": 1,
-   "img": "img/002f8b016f3dfd3c5db65967.jpg"
+   "img": "img/d419f04a56eea220aa57e723.jpg"
   },
   {
    "id": "i1795270909056",
@@ -1073,7 +1050,7 @@
    "u": "kg",
    "s": 250,
    "v": 0,
-   "img": "img/06a8c2e7c8f88af883f55bc4.jpg"
+   "img": "img/a327f876636d9fb2daf106cb.jpg"
   },
   {
    "id": "i1795270895368",
@@ -1083,7 +1060,7 @@
    "u": "kg",
    "s": 250,
    "v": 1,
-   "img": "img/2c2ec495d2fde61ad801aa0d.jpg"
+   "img": "img/1123c358b40ab8b9ff7d14c6.jpg"
   },
   {
    "id": "i1795270842864",
@@ -1093,7 +1070,7 @@
    "u": "pc",
    "s": 1,
    "v": 1,
-   "img": "img/00c7810cda6936a19b4b4006.jpg"
+   "img": "img/9d1540b193e8370603eb9a92.jpg"
   },
   {
    "id": "i1795270788697",
@@ -1103,7 +1080,7 @@
    "u": "kg",
    "s": 250,
    "v": 0,
-   "img": "img/17182df36bea1ca597111c3c.jpg"
+   "img": "img/e0941b8da5e815cdc1caebf3.jpg"
   },
   {
    "id": "i1795270724448",
@@ -1113,7 +1090,7 @@
    "u": "kg",
    "s": 500,
    "v": 1,
-   "img": "img/8b3d706bb026ed5f40a5844c.jpg",
+   "img": "img/7cce16932544e062946ba728.jpg",
    "w": [
     500,
     1000
@@ -1127,7 +1104,7 @@
    "u": "kg",
    "s": 250,
    "v": 0,
-   "img": "img/13a2c4f9af60d75cbb758490.jpg"
+   "img": "img/225fbc227d8b82fca5f30ce0.jpg"
   },
   {
    "id": "i1795270665544",
@@ -1137,7 +1114,7 @@
    "u": "kg",
    "s": 250,
    "v": 1,
-   "img": "img/161a18afd924017ce16c84a1.jpg"
+   "img": "img/eb0ce51de2f05062d71687e1.jpg"
   },
   {
    "id": "i1795270621897",
@@ -1147,7 +1124,7 @@
    "u": "kg",
    "s": 500,
    "v": 1,
-   "img": "img/cb70de714ae1d634b136526d.jpg",
+   "img": "img/c0a9848e8c3ac1c4559bc234.jpg",
    "w": [
     500,
     1000
@@ -1161,7 +1138,7 @@
    "u": "pc",
    "s": 1,
    "v": 2,
-   "img": "img/50d1290dff195c8820cf2dc5.jpg"
+   "img": "img/f5a8e5b7e036bfc03d7a7c3a.jpg"
   },
   {
    "id": "i1795270552520",
@@ -1171,7 +1148,7 @@
    "u": "kg",
    "s": 250,
    "v": 0,
-   "img": "img/f5d193c2438ad167e92e982d.jpg"
+   "img": "img/6ba31e1c704cdf8fb8c5642a.jpg"
   },
   {
    "id": "i1795270528127",
@@ -1181,7 +1158,7 @@
    "u": "kg",
    "s": 250,
    "v": 1,
-   "img": "img/47f967d395d280805e744a43.jpg"
+   "img": "img/4cc2f1782f8f91bd2193d765.jpg"
   },
   {
    "id": "i1795270477351",
@@ -1191,7 +1168,7 @@
    "u": "kg",
    "s": 250,
    "v": 1,
-   "img": "img/a1e8cb4e11e0d82b36bcc802.jpg"
+   "img": "img/b7324405f3e918905b2d4813.jpg"
   },
   {
    "id": "i1795270470208",
@@ -1201,7 +1178,7 @@
    "u": "kg",
    "s": 500,
    "v": 1,
-   "img": "img/47f967d395d280805e744a43.jpg",
+   "img": "img/4cc2f1782f8f91bd2193d765.jpg",
    "w": [
     500,
     1000,
@@ -1212,11 +1189,11 @@
    "id": "i1795270422151",
    "n": "قرنبيط",
    "c": "خضار",
-   "p": 40,
+   "p": 30,
    "u": "pc",
    "s": 1,
    "v": 1,
-   "img": "img/a97f2472ad1ab10cc4477841.jpg"
+   "img": "img/86568d1f59f0d5dfc45835be.jpg"
   },
   {
    "id": "i1795270333831",
@@ -1226,7 +1203,7 @@
    "u": "kg",
    "s": 250,
    "v": 1,
-   "img": "img/f70d8d345292689c5f4aebac.jpg"
+   "img": "img/2a8030eddb87ad6b25ed8512.jpg"
   },
   {
    "id": "i1795270286176",
@@ -1236,7 +1213,7 @@
    "u": "bn",
    "s": 1,
    "v": 0,
-   "img": "img/dd57bf9fd363b9d94a0148e5.jpg"
+   "img": "img/406ad7d2337412bc96f90bec.jpg"
   },
   {
    "id": "i1795270260888",
@@ -1246,7 +1223,7 @@
    "u": "bn",
    "s": 1,
    "v": 0,
-   "img": "img/6f203e12e906be3806182add.jpg"
+   "img": "img/5891a01e0bf2b8aca6386763.jpg"
   },
   {
    "id": "i1795270223600",
@@ -1256,7 +1233,7 @@
    "u": "bn",
    "s": 1,
    "v": 1,
-   "img": "img/195effe864c461800f17e1be.jpg"
+   "img": "img/b6c58d8f8448bde9a8965814.jpg"
   },
   {
    "id": "i1795270196455",
@@ -1266,7 +1243,7 @@
    "u": "bn",
    "s": 1,
    "v": 1,
-   "img": "img/195effe864c461800f17e1be.jpg"
+   "img": "img/b6c58d8f8448bde9a8965814.jpg"
   },
   {
    "id": "i1795270154183",
@@ -1276,21 +1253,17 @@
    "u": "bn",
    "s": 1,
    "v": 1,
-   "img": "img/daec7cdf46da4d23973a295a.jpg"
+   "img": "img/7dace72a61b1a15629e43f6c.jpg"
   },
   {
    "id": "i1795270111191",
    "n": "سبانخ",
    "c": "ورقيات وأعشاب",
    "p": 20,
-   "u": "kg",
-   "s": 500,
+   "u": "bn",
+   "s": 1,
    "v": 1,
-   "img": "img/c33e90bd21f63a48bfabdd3e.jpg",
-   "w": [
-    500,
-    1000
-   ]
+   "img": "img/5f3a10814b2d6a49a11ed915.jpg"
   },
   {
    "id": "i1795270057769",
@@ -1300,7 +1273,7 @@
    "u": "bn",
    "s": 1,
    "v": 1,
-   "img": "img/653734a41aee854ea238a18e.jpg"
+   "img": "img/59f9abcead255b037e848358.jpg"
   },
   {
    "id": "i1795269981503",
@@ -1310,7 +1283,7 @@
    "u": "pc",
    "s": 1,
    "v": 1,
-   "img": "img/deac11c06ec8fea42ede2b85.jpg"
+   "img": "img/473c21f60ae3ccf29213be62.jpg"
   },
   {
    "id": "i1795269959599",
@@ -1320,17 +1293,17 @@
    "u": "pc",
    "s": 1,
    "v": 1,
-   "img": "img/51a00874f74f69884216b389.jpg"
+   "img": "img/c63d0587b2ada58487a36f74.jpg"
   },
   {
    "id": "i1795269936375",
    "n": "فلفل  شطه حامي",
    "c": "خضار",
-   "p": 25,
-   "u": "kg",
-   "s": 250,
+   "p": 20,
+   "u": "bn",
+   "s": 1,
    "v": 1,
-   "img": "img/5b1183c1afd75b875e5b6d7d.jpg"
+   "img": "img/1b9fd177b5814712d908a354.jpg"
   },
   {
    "id": "i1795269918487",
@@ -1340,17 +1313,17 @@
    "u": "kg",
    "s": 250,
    "v": 1,
-   "img": "img/4f0823841ee32751c900ab9b.jpg"
+   "img": "img/2e8d78403ff9f6901b6c58b1.jpg"
   },
   {
    "id": "i1795269898511",
    "n": "فلفل أخضر كوبي ",
    "c": "خضار",
-   "p": 25,
+   "p": 20,
    "u": "kg",
    "s": 500,
    "v": 1,
-   "img": "img/8588f8c6e16db12e5ef79fe2.jpg",
+   "img": "img/a8fd0b4133b639a7d4208b21.jpg",
    "w": [
     500,
     1000
@@ -1364,7 +1337,7 @@
    "u": "kg",
    "s": 250,
    "v": 1,
-   "img": "img/92388e47e65e92786802bf42.jpg"
+   "img": "img/13933baf2401f198a6cf7b48.jpg"
   },
   {
    "id": "i1795269821891",
@@ -1374,21 +1347,17 @@
    "u": "kg",
    "s": 250,
    "v": 1,
-   "img": "img/ff405df12d3436fbcd8bf375.jpg"
+   "img": "img/60f41cc6581895809dd991e9.jpg"
   },
   {
    "id": "i1795269796935",
    "n": "جزر",
    "c": "خضار",
    "p": 20,
-   "u": "kg",
-   "s": 500,
+   "u": "bn",
+   "s": 1,
    "v": 1,
-   "img": "img/8fcc0c12b550c04a4daf0c66.jpg",
-   "w": [
-    500,
-    1000
-   ]
+   "img": "img/4e1dfe818ca5bf53ba9d031b.jpg"
   },
   {
    "id": "i1795269609463",
@@ -1398,7 +1367,7 @@
    "u": "pc",
    "s": 1,
    "v": 1,
-   "img": "img/6b417434256ce1b947fc75ec.jpg"
+   "img": "img/406c99460470ae821a6dbe3f.jpg"
   },
   {
    "id": "i1795269591095",
@@ -1408,7 +1377,7 @@
    "u": "kg",
    "s": 250,
    "v": 1,
-   "img": "img/8e16b60e820e26a8fcdc29d6.jpg"
+   "img": "img/7b387bdde59624ca1049c29d.jpg"
   },
   {
    "id": "i1795269544375",
@@ -1418,7 +1387,7 @@
    "u": "kg",
    "s": 500,
    "v": 1,
-   "img": "img/c1d491318bcf152f4fa09443.jpg",
+   "img": "img/6bd465ccfc3170f3f4fb9e23.jpg",
    "w": [
     500,
     1000
@@ -1432,7 +1401,7 @@
    "o": 0,
    "s": 1000,
    "v": 1,
-   "img": "img/19f8f64de01681998ccefa67.jpg",
+   "img": "img/606497c3396526811da1970c.jpg",
    "w": [
     1000,
     2000
@@ -1442,10 +1411,10 @@
    "id": "i1",
    "n": "خيار صوب",
    "c": "خضار",
-   "p": 35,
+   "p": 30,
    "s": 500,
    "v": 1,
-   "img": "img/665937c9dced330fc939740e.jpg",
+   "img": "img/fe8ea80fddafbc745da01877.jpg",
    "u": "kg",
    "w": [
     500,
@@ -1456,10 +1425,10 @@
    "id": "i2",
    "n": "بطاطس تحمير",
    "c": "خضار",
-   "p": 40,
+   "p": 30,
    "s": 500,
    "v": 1,
-   "img": "img/29e879ec0d2358740aa773de.jpg",
+   "img": "img/5e0c3c05f51d791127c4dfd8.jpg",
    "w": [
     500,
     1000,
@@ -1473,7 +1442,7 @@
    "p": 28,
    "s": 500,
    "v": 1,
-   "img": "img/611a31ed4e3d62efea9de8a7.jpg",
+   "img": "img/8bf0dd9bdd89ef80bff3f190.jpg",
    "w": [
     500,
     1000,
@@ -1488,7 +1457,7 @@
    "o": 0,
    "s": 500,
    "v": 1,
-   "img": "img/b5351ae14a22545a72ba4c7e.jpg",
+   "img": "img/3798a4123b8ddcfcf9ab472b.jpg",
    "w": [
     500,
     1000
@@ -1501,7 +1470,7 @@
    "p": 40,
    "s": 500,
    "v": 1,
-   "img": "img/aa0dcf1ecc4deee5d9412cae.jpg"
+   "img": "img/fe554a739789d0adb9130736.jpg"
   },
   {
    "id": "i6",
@@ -1511,7 +1480,7 @@
    "u": "pc",
    "s": 1,
    "v": 1,
-   "img": "img/2fcae0b175d3c35e38f656ab.jpg"
+   "img": "img/63d4bae46427fbd814688119.jpg"
   },
   {
    "id": "i7",
@@ -1521,20 +1490,20 @@
    "u": "kg",
    "s": 500,
    "v": 1,
-   "img": "img/6dfc382f99169d62ce9631c6.jpg",
+   "img": "img/95e756e508e22c6bc2a905a8.jpg",
    "w": [
     500,
     1000
    ]
   }
  ],
- "bannerSec": 1,
+ "bannerSec": 2,
  "allCat": {
   "n": "الكل",
   "e": "🛒",
-  "img": "img/e7b773ef6512c38d018622ba.jpg",
+  "img": "data:image/jpeg;base64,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",
   "mode": "all"
  },
  "bgDim": 0.6,
- "bg": "img/b7d20222a09cd44601cc5d7b.jpg"
+ "bg": "img/9ad8cadf567baa53726d0bab.jpg"
 }
