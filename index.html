@@ -580,7 +580,7 @@ function renderLoc(){
     const r=parseGm($('#ml').value), E=m=>{$('#err').textContent=m};
     if(!r)return E('الرابط غير صالح، انسخ رابط الموقع من خرائط جوجل ثم الصقه هنا');
     if(r.lat!=null){ setLoc({lat:r.lat,lng:r.lng}) }
-    else { loc=null; extLink=r.url; if(map){map.remove();map=null;mk=null} const el=$('#map'); if(el)el.style.display='none'; upd() }
+    else { return E('الرابط المختصر لا يمكن حساب المسافة منه. اضغط «استخدم موقعي الحالي»، أو افتح الموقع في خرائط جوجل، اضغط مطولاً على الدبوس، وانسخ الإحداثيات (مثل 31.2001, 29.9187) والصقها هنا') }
     $('#err').textContent='';
   };
   if(!loc&&!extLink&&!gpsTried){gpsTried=true;useGps(true)}
@@ -619,7 +619,7 @@ function checkout(){
     if(!/^01[0125]\d{8}$/.test(ph))return E('اكتب رقم موبايل صحيح تستلم عليه (11 رقم يبدأ بـ 01)');
     const sub=subTotal(), D=delivery();
     if(sub<(+S.fee.minOrder||0))return E('الحد الأدنى للطلب '+money(S.fee.minOrder));
-    if(!pick&&!loc&&!extLink)return E('حدد موقعك أولاً: اضغط «استخدم موقعي الحالي»');
+    if(!pick&&!loc)return E('حدد موقعك أولاً: اضغط «استخدم موقعي الحالي» أو الصق الإحداثيات');
     if(!pick&&D.km!=null&&D.km>S.fee.maxKm)return E('موقعك خارج نطاق التوصيل');
     const its2=S.items.filter(i=>cart[i.id]);
     const lk=loc?`https://www.google.com/maps?q=${loc.lat},${loc.lng}`:extLink;
