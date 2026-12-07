@@ -339,7 +339,7 @@ const $=s=>document.querySelector(s);
 const DATA_URL = './store-data.json';
 const DEFAULT_STORE = {
   name:"سوق الخضار", phone:"201001325508", closed:false, logo:"",
-  store:{lat:null,lng:null},
+  store:{lat:30.868645,lng:29.591789},
   fee:{base:30,firstKm:3,perKm:7,maxKm:15,minOrder:50},
   cats:[{n:'خضار',e:'🥬'},{n:'فواكه',e:'🍎'},{n:'ورقيات وأعشاب',e:'🌿'},{n:'مجمدة',e:'🧊'}],
   banners:[],
@@ -363,7 +363,8 @@ async function loadStore(){
     const res = await fetch(DATA_URL + '?t=' + Date.now());
     if(res.ok){ S = await res.json(); }
   }catch(e){}
-  S.banners=S.banners||[]; init();
+  S.banners=S.banners||[]; if(!S.store||S.store.lat==null)S.store={lat:30.868645,lng:29.591789};
+  init();
 }
 
 const nz=s=>s.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
