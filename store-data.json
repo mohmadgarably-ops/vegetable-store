@@ -10,7 +10,7 @@
  "fee": {
   "base": 30,
   "firstKm": 3,
-  "perKm": 9,
+  "perKm": 7,
   "maxKm": 20,
   "minOrder": 49
  },
