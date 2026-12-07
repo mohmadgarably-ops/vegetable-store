@@ -797,7 +797,7 @@ loadStore();
   const useDict=BUILT.indexOf(LANG)>-1;
   const MAP=new Map();            // عربي -> مترجم
   if(useDict) DICT.forEach(d=>MAP.set(d.a,d[LANG]));
-  const CK='VEG_TR_'+LANG;
+  const CK='VEG_TR2_'+LANG;
   let cache={}; try{cache=JSON.parse(LS(CK)||'{}')}catch(e){}
   const saveCache=()=>LSET(CK,JSON.stringify(cache));
 
@@ -818,7 +818,7 @@ loadStore();
   function pump(){
     while(running<4&&q.length){
       const job=q.shift(), name=job[0]; running++;
-      mt(job[1],job[2]).then(t=>{ if(t){cache[name]=t; saveCache(); schedule()} }).finally(()=>{running--; pending.delete(name); pump()});
+      mt(job[1],job[2]).then(t=>{ if(t&&/\p{L}/u.test(t)&&!AR.test(t)){cache[name]=t; saveCache(); schedule()} }).finally(()=>{running--; pending.delete(name); pump()});
     }
   }
   function want(name,src,sl){
@@ -827,15 +827,62 @@ loadStore();
     pending.add(name); q.push([name,src||name,sl||'ar']); pump();
   }
 
+
+  /* ---- كتابة حرفية (انجليزي معرّب) لأسماء الأصناف والأقسام ---- */
+  const TLM={'ا':'a','أ':'a','إ':'e','آ':'aa','ٱ':'a','ء':'','ئ':'e','ؤ':'o','ب':'b','ت':'t','ث':'th','ج':'g','ح':'h','خ':'kh','د':'d','ذ':'z','ر':'r','ز':'z','س':'s','ش':'sh','ص':'s','ض':'d','ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','ة':'a','ى':'a','پ':'b','چ':'ch','ڤ':'v','گ':'g'};
+  const VOW=new Set(['ا','أ','إ','آ','ٱ','ى','ة','و','ي','ئ','ؤ']);
+  const DIAC=/[\u064B-\u065F\u0670\u0640]/g;
+  const HIN={'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'};
+  function tlWord(w){
+    w=w.replace(DIAC,'');
+    let pre='';
+    if(w.length>3&&w.indexOf('ال')===0){pre='El-'; w=w.slice(2)}
+    const ch=Array.from(w), toks=[];
+    for(let i=0;i<ch.length;i++){
+      const c=ch[i], nx=ch[i+1]||'', pv=ch[i-1]||'';
+      let o,v=false;
+      if(c==='و'){
+        if(i===0||VOW.has(pv)||nx==='ا'){o='w';v=true}
+        else if(i===ch.length-1||VOW.has(nx)){o='o';v=true}
+        else{o='o';v=true}
+      }else if(c==='ي'){
+        if(i===0&&nx&&!VOW.has(nx)){o='y';v=false}
+        else if(i===0){o='y';v=true}
+        else if(nx==='ا'||nx===''||!VOW.has(nx)){o='i';v=true}
+        else{o='y';v=true}
+      }else if(c==='ا'||c==='أ'||c==='إ'||c==='آ'||c==='ٱ'||c==='ى'||c==='ة'){
+        o=TLM[c];v=true;
+        if(c==='ا'&&i>0&&(pv==='ا')) o='';
+      }else if(c==='ع'){o='a';v=true}else if(TLM[c]!==undefined){o=TLM[c];v=false}
+      else if(HIN[c]){o=HIN[c];v=true}
+      else{o=c;v=true}
+      toks.push({o:o,v:v});
+    }
+    let out='';
+    for(let i=0;i<toks.length;i++){
+      const skipNG=(toks[i].o==='g'&&toks[i-1]&&toks[i-1].o==='n'&&i>1&&toks[i-2].v);
+      if(i>0&&!toks[i].v&&!toks[i-1].v&&toks[i].o&&toks[i-1].o&&!skipNG) out+='a';
+      out+=toks[i].o;
+    }
+    out=out.replace(/(.)\1{2,}/g,'$1$1');
+    if(!out) return '';
+    return pre+out.charAt(0).toUpperCase()+out.slice(1);
+  }
+  function translit(str){
+    return String(str).replace(/(^|[^\u0600-\u06FF])(جم|جرام|غرام)(?![\u0600-\u06FF])/g,'$1g').replace(/(^|[^\u0600-\u06FF])(كجم|كيلو)(?![\u0600-\u06FF])/g,'$1kg').replace(/[\u0600-\u06FF\u0750-\u077F]+/g,m=>tlWord(m)).replace(/\s+/g,' ').trim();
+  }
+  window.__translit=translit;
+
   /* ---- تجميع أسماء المتجر ---- */
   function names(){
     const out=[];
     try{
       if(typeof S!=='undefined'&&S){
-        (S.items||[]).forEach(i=>{ if(i&&i.n){ out.push(i.n); if(i.tr&&i.tr[LANG]) MAP.set(i.n,i.tr[LANG]) } });
-        (S.cats||[]).forEach(c=>{ if(c&&c.n) out.push(c.n) });
-        if(S.allCat&&S.allCat.n) out.push(S.allCat.n);
-        if(S.name) out.push(S.name);
+        const put=n=>{ n=(n||'').trim(); if(n&&AR.test(n)&&!MAP.has(n)){ const t=translit(n); if(t&&!AR.test(t)) MAP.set(n,t) } };
+        (S.items||[]).forEach(i=>{ if(i&&i.n){ out.push(i.n); if(i.tr&&i.tr[LANG]) MAP.set(i.n,i.tr[LANG]); else put(i.n) } });
+        (S.cats||[]).forEach(c=>{ if(c&&c.n){ out.push(c.n); put(c.n) } });
+        if(S.allCat&&S.allCat.n){ out.push(S.allCat.n); put(S.allCat.n) }
+        if(S.name){ out.push(S.name); put(S.name) }
       }
     }catch(e){}
     return out;
@@ -847,7 +894,6 @@ loadStore();
   function buildList(){
     const arr=[];
     if(!useDict) DICT.forEach(d=>want(d.a,d.en,'en'));
-    names().forEach(want);
     const seen=new Set();
     names().forEach(n=>{ n=(n||'').trim(); const t=MAP.get(n)||cache[n]; if(t&&!seen.has(n)){seen.add(n);arr.push([n,t])} });
     MAP.forEach((t,a)=>{ if(!seen.has(a)){seen.add(a);arr.push([a,t])} });
