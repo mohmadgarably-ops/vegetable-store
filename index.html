@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>/*i18n-head*/(function(){try{var p=localStorage.getItem('VEG_LANG'),l=(p&&p!=='auto'?p:((navigator.languages&&navigator.languages[0])||navigator.language||'ar')).toLowerCase().split('-')[0];window.__LANG=l;if(l!=='ar'){var d=document.documentElement;d.lang=l;d.dir=(['ur','fa','he','ps','sd','ku'].indexOf(l)>-1)?'rtl':'ltr'}}catch(e){window.__LANG='ar'}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#16A34A">
 <link rel="manifest" href="manifest.webmanifest">
@@ -400,7 +401,7 @@ function render(){
   $('#chips').innerHTML = cats.map(c=>`<button class="cat ${c.n==cat?'on':''}" data-c="${c.n}"><i>${c.img?`<img src="${c.img}" alt="">`:c.e||'🥕'}</i>${c.l||c.n}</button>`).join('');
   const q = $('#q').value.trim(), home = cat==='' && !q;
   $('#chips').style.display = home ? 'none' : '';
-  const list = vis.filter(i=>(cat===''||cat=='الكل'||(cat=='عروض'?i.o>i.p:i.c==cat))&&(!q||nz(i.n).includes(nz(q))));
+  const list = vis.filter(i=>(cat===''||cat=='الكل'||(cat=='عروض'?i.o>i.p:i.c==cat))&&(!q||nz(i.n).includes(nz(q))||(window.__trn&&nz(window.__trn(i.n)).toLowerCase().includes(q.toLowerCase()))));
   const cbox = (S.closed?'<div style="grid-column:1/-1;background:#fff3cd;color:#664d03;padding:12px;border-radius:14px;text-align:center;font-weight:700">⏸️ الطلبات متوقفة مؤقتاً، نعود قريباً</div>':'');
   const nOf=c=>c.n==='الكل'?vis.length:c.n==='عروض'?vis.filter(i=>i.o>i.p).length:vis.filter(i=>i.c==c.n).length;
   const homeHTML = cbox + '<div class="gh"><h2>أقسام المتجر</h2><span>اختر القسم، أو اضغط «'+esc(A.n)+'» لعرض كل الأصناف</span></div>' +
@@ -724,7 +725,7 @@ loadStore();
     });
     document.querySelectorAll('#grid .pr').forEach(p=>{
       if(p.dataset.f)return; p.dataset.f='1';
-      if(!/ج/.test(p.textContent)){p.classList.add('na');return}
+      if(!/\d/.test(p.textContent)){p.classList.add('na');return}
       p.innerHTML=p.innerHTML.replace(/(\/\s*(?:كجم|قطعة|ربطة))/,'<span class="u">$1</span>');
     });
   }
@@ -732,7 +733,7 @@ loadStore();
 
   const pill=byId('stPill'), wa=byId('hdWa');
   const fixPill=()=>{
-    strip(pill); pill.classList.toggle('off',/متوقف/.test(pill.textContent));
+    strip(pill); pill.classList.toggle('off',!!(typeof S!=='undefined'&&S&&S.closed));
     try{ if(typeof S!=='undefined'&&S&&S.phone){ const n=String(S.phone).replace(/\D/g,''); if(n) wa.href='https://wa.me/'+n } }catch(e){}
   };
   new MutationObserver(fixPill).observe(pill,{childList:true,characterData:true,subtree:true});
@@ -767,5 +768,152 @@ loadStore();
   fixGrid(); fixPill(); fixCart();
 })();
 </script>
+
+<!-- ===== طبقة الترجمة حسب لغة الجهاز (عرض فقط) ===== -->
+<script>
+(function(){
+  const LANG=window.__LANG||'ar';
+  const DICT=[{"a":"ثبّت تطبيق المتجر على جهازك","en":"Install the store app on your device","fr":"Installez l’application de la boutique sur votre appareil","es":"Instala la app de la tienda en tu dispositivo","de":"Installiere die Shop-App auf deinem Gerät","tr":"Mağaza uygulamasını cihazınıza yükleyin","ur":"اپنے آلے پر اسٹور ایپ انسٹال کریں"},{"a":"تحميل APK","en":"Download APK","fr":"Télécharger l’APK","es":"Descargar APK","de":"APK herunterladen","tr":"APK indir","ur":"APK ڈاؤن لوڈ کریں"},{"a":"تثبيت التطبيق على الآيفون","en":"Install the app on iPhone","fr":"Installer l’app sur iPhone","es":"Instalar la app en iPhone","de":"App auf dem iPhone installieren","tr":"Uygulamayı iPhone’a yükle","ur":"آئی فون پر ایپ انسٹال کریں"},{"a":"تثبيت","en":"Install","fr":"Installer","es":"Instalar","de":"Installieren","tr":"Yükle","ur":"انسٹال کریں"},{"a":"إغلاق","en":"Close","fr":"Fermer","es":"Cerrar","de":"Schließen","tr":"Kapat","ur":"بند کریں"},{"a":"افتح الرابط من متصفح","en":"Open the link in the browser","fr":"Ouvrez le lien dans le navigateur","es":"Abre el enlace en el navegador","de":"Öffne den Link im Browser","tr":"Bağlantıyı tarayıcıda açın","ur":"لنک کو براؤزر میں کھولیں"},{"a":"اضغط زر المشاركة","en":"Tap the Share button","fr":"Appuyez sur le bouton Partager","es":"Toca el botón Compartir","de":"Tippe auf die Teilen-Taste","tr":"Paylaş düğmesine dokunun","ur":"شیئر کا بٹن دبائیں"},{"a":"في أسفل الشاشة.","en":"at the bottom of the screen.","fr":"en bas de l’écran.","es":"en la parte inferior de la pantalla.","de":"unten auf dem Bildschirm.","tr":"ekranın altında.","ur":"اسکرین کے نیچے۔"},{"a":"«إضافة إلى الشاشة الرئيسية»","en":"“Add to Home Screen”","fr":"« Sur l’écran d’accueil »","es":"«Añadir a pantalla de inicio»","de":"„Zum Home-Bildschirm“","tr":"“Ana Ekrana Ekle”","ur":"«ہوم اسکرین پر شامل کریں»"},{"a":"اختر","en":"Choose","fr":"Choisissez","es":"Elige","de":"Wähle","tr":"Seçin","ur":"منتخب کریں"},{"a":"اضغط","en":"Tap","fr":"Appuyez sur","es":"Toca","de":"Tippe auf","tr":"Dokunun","ur":"دبائیں"},{"a":"إضافة","en":"Add","fr":"Ajouter","es":"Añadir","de":"Hinzufügen","tr":"Ekle","ur":"شامل کریں"},{"a":"تمام","en":"Got it","fr":"Compris","es":"Entendido","de":"Verstanden","tr":"Tamam","ur":"ٹھیک ہے"},{"a":"سوق الخضار","en":"Souq El Khodar","fr":"Souq El Khodar","es":"Souq El Khodar","de":"Souq El Khodar","tr":"Souq El Khodar","ur":"سوق الخضار"},{"a":"مفتوح الآن","en":"Open now","fr":"Ouvert maintenant","es":"Abierto ahora","de":"Jetzt geöffnet","tr":"Şimdi açık","ur":"ابھی کھلا ہے"},{"a":"طازج يومياً لباب بيتك","en":"Fresh daily to your door","fr":"Frais chaque jour, à votre porte","es":"Fresco cada día en tu puerta","de":"Täglich frisch bis an die Haustür","tr":"Her gün taze, kapınıza kadar","ur":"روزانہ تازہ، آپ کے دروازے تک"},{"a":"السلة","en":"Cart","fr":"Panier","es":"Carrito","de":"Warenkorb","tr":"Sepet","ur":"ٹوکری"},{"a":"واتساب","en":"WhatsApp","fr":"WhatsApp","es":"WhatsApp","de":"WhatsApp","tr":"WhatsApp","ur":"واٹس ایپ"},{"a":"توصيل سريع لحد باب بيتك","en":"Fast delivery to your door","fr":"Livraison rapide jusqu’à votre porte","es":"Entrega rápida hasta tu puerta","de":"Schnelle Lieferung bis zur Haustür","tr":"Kapınıza hızlı teslimat","ur":"آپ کے دروازے تک تیز ڈیلیوری"},{"a":"توصيل سريع","en":"Fast delivery","fr":"Livraison rapide","es":"Entrega rápida","de":"Schnelle Lieferung","tr":"Hızlı teslimat","ur":"تیز ڈیلیوری"},{"a":"خضار طازجة","en":"Fresh vegetables","fr":"Légumes frais","es":"Verduras frescas","de":"Frisches Gemüse","tr":"Taze sebze","ur":"تازہ سبزیاں"},{"a":"قسم المجمدات","en":"Frozen section","fr":"Rayon surgelés","es":"Sección de congelados","de":"Tiefkühlabteilung","tr":"Dondurulmuş bölümü","ur":"منجمد حصہ"},{"a":"الدفع عند الاستلام","en":"Cash on delivery","fr":"Paiement à la livraison","es":"Pago contra entrega","de":"Zahlung bei Lieferung","tr":"Kapıda ödeme","ur":"ڈیلیوری پر ادائیگی"},{"a":"ابحث عن طماطم، خيار، مانجو...","en":"Search for tomato, cucumber, mango...","fr":"Cherchez tomate, concombre, mangue...","es":"Busca tomate, pepino, mango...","de":"Suche nach Tomate, Gurke, Mango...","tr":"Domates, salatalık, mango ara...","ur":"ٹماٹر، کھیرا، آم تلاش کریں..."},{"a":"ورقيات وأعشاب","en":"Leafy greens & herbs","fr":"Feuilles vertes et herbes","es":"Hojas verdes y hierbas","de":"Blattgemüse & Kräuter","tr":"Yeşillikler ve otlar","ur":"پتوں والی سبزیاں اور جڑی بوٹیاں"},{"a":"خضار وفواكه طازجة يومياً","en":"Fresh vegetables & fruits daily","fr":"Légumes et fruits frais chaque jour","es":"Verduras y frutas frescas a diario","de":"Täglich frisches Obst und Gemüse","tr":"Her gün taze sebze ve meyve","ur":"روزانہ تازہ سبزیاں اور پھل"},{"a":"فريش ومجمد · توصيل سريع لحد باب بيتك","en":"Fresh & frozen · Fast delivery to your door","fr":"Frais et surgelé · Livraison rapide à votre porte","es":"Fresco y congelado · Entrega rápida a tu puerta","de":"Frisch & tiefgekühlt · Schnelle Lieferung bis zur Tür","tr":"Taze ve dondurulmuş · Kapınıza hızlı teslimat","ur":"تازہ اور منجمد · دروازے تک تیز ڈیلیوری"},{"a":"خضار","en":"Vegetables","fr":"Légumes","es":"Verduras","de":"Gemüse","tr":"Sebzeler","ur":"سبزیاں"},{"a":"فواكه","en":"Fruits","fr":"Fruits","es":"Frutas","de":"Obst","tr":"Meyveler","ur":"پھل"},{"a":"مجمدة","en":"Frozen","fr":"Surgelés","es":"Congelados","de":"Tiefgekühlt","tr":"Dondurulmuş","ur":"منجمد"},{"a":"بالكيلو","en":"By kg","fr":"Au kilo","es":"Por kilo","de":"Pro Kilo","tr":"Kiloyla","ur":"فی کلو"},{"a":"بالقطعة","en":"By piece","fr":"À la pièce","es":"Por pieza","de":"Pro Stück","tr":"Adetle","ur":"فی عدد"},{"a":"بالربطة","en":"By bunch","fr":"À la botte","es":"Por manojo","de":"Pro Bund","tr":"Demetle","ur":"فی گٹھی"},{"a":"/ كجم","en":"/ kg","fr":"/ kg","es":"/ kg","de":"/ kg","tr":"/ kg","ur":"/ کلو"},{"a":"/ قطعة","en":"/ piece","fr":"/ pièce","es":"/ pieza","de":"/ Stück","tr":"/ adet","ur":"/ عدد"},{"a":"/ ربطة","en":"/ bunch","fr":"/ botte","es":"/ manojo","de":"/ Bund","tr":"/ demet","ur":"/ گٹھی"},{"a":"كيلو","en":"kg","fr":"kg","es":"kg","de":"kg","tr":"kg","ur":"کلو"},{"a":"كجم","en":"kg","fr":"kg","es":"kg","de":"kg","tr":"kg","ur":"کلو"},{"a":"جم","en":"g","fr":"g","es":"g","de":"g","tr":"g","ur":"گرام"},{"a":"كم","en":"km","fr":"km","es":"km","de":"km","tr":"km","ur":"کلومیٹر"},{"a":"قطعة","en":"piece","fr":"pièce","es":"pieza","de":"Stück","tr":"adet","ur":"عدد"},{"a":"ربطة","en":"bunch","fr":"botte","es":"manojo","de":"Bund","tr":"demet","ur":"گٹھی"},{"a":"متوقف مؤقتاً","en":"Temporarily closed","fr":"Temporairement fermé","es":"Cerrado temporalmente","de":"Vorübergehend geschlossen","tr":"Geçici olarak kapalı","ur":"عارضی طور پر بند"},{"a":"مفتوح للطلبات","en":"Open for orders","fr":"Ouvert aux commandes","es":"Abierto para pedidos","de":"Offen für Bestellungen","tr":"Siparişe açık","ur":"آرڈرز کے لیے کھلا"},{"a":"الطلبات متوقفة مؤقتاً، نعود قريباً","en":"Orders are paused for now, we will be back soon","fr":"Les commandes sont suspendues, nous revenons bientôt","es":"Los pedidos están en pausa, volvemos pronto","de":"Bestellungen sind vorübergehend pausiert, wir sind bald zurück","tr":"Siparişler geçici olarak durduruldu, yakında döneceğiz","ur":"آرڈرز عارضی طور پر بند ہیں، جلد واپس آئیں گے"},{"a":"الطلبات متوقفة مؤقتاً","en":"Orders are paused for now","fr":"Les commandes sont suspendues","es":"Los pedidos están en pausa","de":"Bestellungen sind vorübergehend pausiert","tr":"Siparişler geçici olarak durduruldu","ur":"آرڈرز عارضی طور پر بند ہیں"},{"a":"الكل","en":"All","fr":"Tout","es":"Todo","de":"Alle","tr":"Tümü","ur":"سب"},{"a":"عروض","en":"Offers","fr":"Offres","es":"Ofertas","de":"Angebote","tr":"Fırsatlar","ur":"آفرز"},{"a":"أقسام المتجر","en":"Store sections","fr":"Rayons de la boutique","es":"Secciones de la tienda","de":"Shop-Kategorien","tr":"Mağaza bölümleri","ur":"اسٹور کے حصے"},{"a":"اختر القسم، أو اضغط «","en":"Choose a section, or tap “","fr":"Choisissez un rayon, ou appuyez sur « ","es":"Elige una sección o toca «","de":"Wähle eine Kategorie oder tippe auf „","tr":"Bir bölüm seçin veya şuna dokunun: “","ur":"حصہ منتخب کریں یا دبائیں «"},{"a":"» لعرض كل الأصناف","en":"” to see all items","fr":" » pour voir tous les articles","es":"» para ver todos los artículos","de":"“, um alle Artikel zu sehen","tr":"” tüm ürünleri görmek için","ur":"» تمام اشیاء دیکھنے کے لیے"},{"a":"الأقسام","en":"Sections","fr":"Rayons","es":"Secciones","de":"Kategorien","tr":"Bölümler","ur":"حصے"},{"a":"نتائج البحث","en":"Search results","fr":"Résultats de recherche","es":"Resultados de búsqueda","de":"Suchergebnisse","tr":"Arama sonuçları","ur":"تلاش کے نتائج"},{"a":"صنف","en":"items","fr":"articles","es":"artículos","de":"Artikel","tr":"ürün","ur":"اشیاء"},{"a":"خصم","en":"Discount","fr":"Remise","es":"Descuento","de":"Rabatt","tr":"İndirim","ur":"رعایت"},{"a":"غير متاح للبيع حالياً","en":"Currently unavailable for sale","fr":"Actuellement indisponible à la vente","es":"No disponible para la venta por ahora","de":"Derzeit nicht zum Verkauf verfügbar","tr":"Şu anda satışa uygun değil","ur":"فی الحال فروخت کے لیے دستیاب نہیں"},{"a":"غير متوفر حالياً","en":"Currently out of stock","fr":"Actuellement en rupture de stock","es":"Agotado por ahora","de":"Derzeit nicht vorrätig","tr":"Şu anda stokta yok","ur":"فی الحال اسٹاک میں نہیں"},{"a":"أضف للسلة","en":"Add to cart","fr":"Ajouter au panier","es":"Añadir al carrito","de":"In den Warenkorb","tr":"Sepete ekle","ur":"ٹوکری میں ڈالیں"},{"a":"لا توجد أصناف مطابقة","en":"No matching items","fr":"Aucun article correspondant","es":"No hay artículos coincidentes","de":"Keine passenden Artikel","tr":"Eşleşen ürün yok","ur":"کوئی مماثل شے نہیں"},{"a":"عرض السلة (","en":"View cart (","fr":"Voir le panier (","es":"Ver carrito (","de":"Warenkorb ansehen (","tr":"Sepeti gör (","ur":"ٹوکری دیکھیں ("},{"a":"اطلب الآن","en":"Order now","fr":"Commander maintenant","es":"Pide ahora","de":"Jetzt bestellen","tr":"Şimdi sipariş ver","ur":"ابھی آرڈر کریں"},{"a":"حذف الصنف","en":"Remove item","fr":"Supprimer l’article","es":"Eliminar artículo","de":"Artikel entfernen","tr":"Ürünü kaldır","ur":"شے ہٹائیں"},{"a":"مجموع المشتريات","en":"Subtotal","fr":"Sous-total","es":"Subtotal","de":"Zwischensumme","tr":"Ara toplam","ur":"کل خریداری"},{"a":"رسوم التوصيل","en":"Delivery fee","fr":"Frais de livraison","es":"Gastos de envío","de":"Liefergebühr","tr":"Teslimat ücreti","ur":"ڈیلیوری فیس"},{"a":"الإجمالي","en":"Total","fr":"Total","es":"Total","de":"Gesamt","tr":"Toplam","ur":"کل رقم"},{"a":"الحد الأدنى للطلب:","en":"Minimum order:","fr":"Commande minimum :","es":"Pedido mínimo:","de":"Mindestbestellwert:","tr":"Minimum sipariş:","ur":"کم از کم آرڈر:"},{"a":"الحد الأدنى للطلب","en":"Minimum order","fr":"Commande minimum","es":"Pedido mínimo","de":"Mindestbestellwert","tr":"Minimum sipariş","ur":"کم از کم آرڈر"},{"a":"المتصفح لا يدعم تحديد الموقع، اختر «موقعاً آخر» من خرائط جوجل","en":"Your browser does not support location. Choose “Another location” from Google Maps","fr":"Votre navigateur ne gère pas la localisation. Choisissez « Autre position » depuis Google Maps","es":"Tu navegador no admite la ubicación. Elige «Otra ubicación» de Google Maps","de":"Ihr Browser unterstützt keine Standortbestimmung. Wähle „Anderer Standort“ über Google Maps","tr":"Tarayıcınız konumu desteklemiyor. Google Haritalar’dan “Başka konum” seçin","ur":"آپ کا براؤزر لوکیشن کی حمایت نہیں کرتا، گوگل میپس سے «دوسری جگہ» منتخب کریں"},{"a":"لم نتمكن من تحديد موقعك. فعّل خدمة الموقع (GPS) واسمح للمتصفح بالوصول، أو اختر «موقعاً آخر» من خرائط جوجل.","en":"We could not detect your location. Turn on location (GPS) and allow the browser access, or choose “Another location” from Google Maps.","fr":"Impossible de vous localiser. Activez la localisation (GPS) et autorisez le navigateur, ou choisissez « Autre position » depuis Google Maps.","es":"No pudimos detectar tu ubicación. Activa la ubicación (GPS) y permite el acceso al navegador, o elige «Otra ubicación» de Google Maps.","de":"Wir konnten deinen Standort nicht ermitteln. Aktiviere den Standort (GPS) und erlaube dem Browser den Zugriff oder wähle „Anderer Standort“ über Google Maps.","tr":"Konumunuz belirlenemedi. Konumu (GPS) açın ve tarayıcıya izin verin ya da Google Haritalar’dan “Başka konum” seçin.","ur":"ہم آپ کی لوکیشن معلوم نہیں کر سکے۔ لوکیشن (GPS) آن کریں اور براؤزر کو اجازت دیں، یا گوگل میپس سے «دوسری جگہ» منتخب کریں۔"},{"a":"بدون رسوم","en":"No fee","fr":"Sans frais","es":"Sin cargo","de":"Keine Gebühr","tr":"Ücretsiz","ur":"کوئی فیس نہیں"},{"a":"بعد تحديد الموقع","en":"After setting location","fr":"Après avoir défini la position","es":"Tras indicar la ubicación","de":"Nach Standortbestimmung","tr":"Konum belirlendikten sonra","ur":"لوکیشن طے کرنے کے بعد"},{"a":"(تقريبي)","en":"(approx.)","fr":"(approx.)","es":"(aprox.)","de":"(ca.)","tr":"(yaklaşık)","ur":"(تخمینی)"},{"a":"إتمام الطلب","en":"Place order","fr":"Valider la commande","es":"Finalizar pedido","de":"Bestellung abschließen","tr":"Siparişi tamamla","ur":"آرڈر مکمل کریں"},{"a":"تم تحديد موقعك","en":"Your location is set","fr":"Votre position est définie","es":"Tu ubicación está definida","de":"Dein Standort ist festgelegt","tr":"Konumunuz belirlendi","ur":"آپ کی لوکیشن طے ہو گئی"},{"a":"المسافة","en":"Distance","fr":"Distance","es":"Distancia","de":"Entfernung","tr":"Mesafe","ur":"فاصلہ"},{"a":"تم اعتماد رابط الموقع — رسوم التوصيل تقريبية وتُؤكَّد معك","en":"Location link accepted — the delivery fee is approximate and will be confirmed with you","fr":"Lien de position accepté — les frais de livraison sont approximatifs et seront confirmés avec vous","es":"Enlace de ubicación aceptado: el costo de envío es aproximado y se confirmará contigo","de":"Standort-Link akzeptiert — die Liefergebühr ist ungefähr und wird mit dir bestätigt","tr":"Konum bağlantısı kabul edildi — teslimat ücreti yaklaşıktır, sizinle teyit edilecek","ur":"لوکیشن لنک قبول ہو گیا — ڈیلیوری فیس تخمینی ہے اور آپ سے تصدیق کی جائے گی"},{"a":"اضغط «استخدم موقعي الحالي» لتحديد موقعك","en":"Tap “Use my current location” to set your location","fr":"Appuyez sur « Utiliser ma position actuelle » pour définir votre position","es":"Toca «Usar mi ubicación actual» para indicar tu ubicación","de":"Tippe auf „Meinen aktuellen Standort verwenden“, um deinen Standort festzulegen","tr":"Konumunuzu belirlemek için “Mevcut konumumu kullan”a dokunun","ur":"لوکیشن طے کرنے کے لیے «میری موجودہ لوکیشن استعمال کریں» دبائیں"},{"a":"عذراً، موقعك خارج نطاق التوصيل (","en":"Sorry, your location is outside the delivery area (","fr":"Désolé, votre position est hors de la zone de livraison (","es":"Lo sentimos, tu ubicación está fuera del área de entrega (","de":"Leider liegt dein Standort außerhalb des Liefergebiets (","tr":"Üzgünüz, konumunuz teslimat alanının dışında (","ur":"معذرت، آپ کی لوکیشن ڈیلیوری کے دائرے سے باہر ہے ("},{"a":"كم).","en":"km).","fr":"km).","es":"km).","de":"km).","tr":"km).","ur":"کلومیٹر)۔"},{"a":"استلام من المحل بدون رسوم توصيل.","en":"Store pickup with no delivery fee.","fr":"Retrait en boutique sans frais de livraison.","es":"Recogida en tienda sin gastos de envío.","de":"Abholung im Geschäft ohne Liefergebühr.","tr":"Mağazadan teslim, teslimat ücreti yok.","ur":"دکان سے وصولی، ڈیلیوری فیس نہیں۔"},{"a":"الموقع","en":"Location","fr":"Position","es":"Ubicación","de":"Standort","tr":"Konum","ur":"لوکیشن"},{"a":"استخدم موقعي الحالي","en":"Use my current location","fr":"Utiliser ma position actuelle","es":"Usar mi ubicación actual","de":"Meinen aktuellen Standort verwenden","tr":"Mevcut konumumu kullan","ur":"میری موجودہ لوکیشن استعمال کریں"},{"a":"إضافة موقع آخر (من خرائط جوجل)","en":"Add another location (from Google Maps)","fr":"Ajouter une autre position (depuis Google Maps)","es":"Añadir otra ubicación (de Google Maps)","de":"Anderen Standort hinzufügen (über Google Maps)","tr":"Başka konum ekle (Google Haritalar’dan)","ur":"دوسری لوکیشن شامل کریں (گوگل میپس سے)"},{"a":"١) افتح خرائط جوجل وحدّد مكانك","en":"1) Open Google Maps and pick your place","fr":"1) Ouvrez Google Maps et choisissez votre lieu","es":"1) Abre Google Maps y elige tu lugar","de":"1) Öffne Google Maps und wähle deinen Ort","tr":"1) Google Haritalar’ı açıp yerinizi seçin","ur":"1) گوگل میپس کھولیں اور اپنی جگہ منتخب کریں"},{"a":"٢) اضغط «مشاركة» ثم «نسخ الرابط»","en":"2) Tap “Share” then “Copy link”","fr":"2) Appuyez sur « Partager » puis « Copier le lien »","es":"2) Toca «Compartir» y luego «Copiar enlace»","de":"2) Tippe auf „Teilen“ und dann „Link kopieren“","tr":"2) “Paylaş”a, sonra “Bağlantıyı kopyala”ya dokunun","ur":"2) «شیئر» پھر «لنک کاپی کریں» دبائیں"},{"a":"٣) ارجع هنا والصق الرابط","en":"3) Come back here and paste the link","fr":"3) Revenez ici et collez le lien","es":"3) Vuelve aquí y pega el enlace","de":"3) Komm zurück und füge den Link ein","tr":"3) Buraya dönüp bağlantıyı yapıştırın","ur":"3) یہاں واپس آ کر لنک پیسٹ کریں"},{"a":"افتح خرائط جوجل","en":"Open Google Maps","fr":"Ouvrir Google Maps","es":"Abrir Google Maps","de":"Google Maps öffnen","tr":"Google Haritalar’ı aç","ur":"گوگل میپس کھولیں"},{"a":"الصق رابط الموقع هنا","en":"Paste the location link here","fr":"Collez le lien de position ici","es":"Pega aquí el enlace de ubicación","de":"Standort-Link hier einfügen","tr":"Konum bağlantısını buraya yapıştırın","ur":"لوکیشن کا لنک یہاں پیسٹ کریں"},{"a":"اعتماد هذا الموقع","en":"Use this location","fr":"Utiliser cette position","es":"Usar esta ubicación","de":"Diesen Standort verwenden","tr":"Bu konumu kullan","ur":"یہ لوکیشن استعمال کریں"},{"a":"الرابط غير صالح، انسخ رابط الموقع من خرائط جوجل ثم الصقه هنا","en":"Invalid link. Copy the location link from Google Maps and paste it here","fr":"Lien invalide. Copiez le lien de position depuis Google Maps et collez-le ici","es":"Enlace no válido. Copia el enlace de ubicación de Google Maps y pégalo aquí","de":"Ungültiger Link. Kopiere den Standort-Link aus Google Maps und füge ihn hier ein","tr":"Geçersiz bağlantı. Konum bağlantısını Google Haritalar’dan kopyalayıp buraya yapıştırın","ur":"لنک درست نہیں۔ گوگل میپس سے لوکیشن لنک کاپی کر کے یہاں پیسٹ کریں"},{"a":"الرابط المختصر لا يمكن حساب المسافة منه. اضغط «استخدم موقعي الحالي»، أو افتح الموقع في خرائط جوجل، اضغط مطولاً على الدبوس، وانسخ الإحداثيات (مثل 31.2001, 29.9187) والصقها هنا","en":"The distance cannot be calculated from a short link. Tap “Use my current location”, or open the place in Google Maps, long-press the pin, copy the coordinates (e.g. 31.2001, 29.9187) and paste them here","fr":"La distance ne peut pas être calculée à partir d’un lien court. Appuyez sur « Utiliser ma position actuelle », ou ouvrez le lieu dans Google Maps, appuyez longuement sur l’épingle, copiez les coordonnées (ex. 31.2001, 29.9187) et collez-les ici","es":"No se puede calcular la distancia con un enlace corto. Toca «Usar mi ubicación actual» o abre el lugar en Google Maps, mantén pulsado el marcador, copia las coordenadas (p. ej. 31.2001, 29.9187) y pégalas aquí","de":"Mit einem Kurzlink lässt sich die Entfernung nicht berechnen. Tippe auf „Meinen aktuellen Standort verwenden“ oder öffne den Ort in Google Maps, halte die Markierung gedrückt, kopiere die Koordinaten (z. B. 31.2001, 29.9187) und füge sie hier ein","tr":"Kısa bağlantıdan mesafe hesaplanamaz. “Mevcut konumumu kullan”a dokunun ya da yeri Google Haritalar’da açıp iğneye uzun basın, koordinatları (örn. 31.2001, 29.9187) kopyalayıp buraya yapıştırın","ur":"مختصر لنک سے فاصلہ معلوم نہیں ہو سکتا۔ «میری موجودہ لوکیشن استعمال کریں» دبائیں، یا گوگل میپس میں جگہ کھول کر پن کو دیر تک دبائیں، کوآرڈینیٹس (مثلاً 31.2001, 29.9187) کاپی کر کے یہاں پیسٹ کریں"},{"a":"فاتورة الطلب","en":"Order invoice","fr":"Facture de la commande","es":"Factura del pedido","de":"Bestellrechnung","tr":"Sipariş faturası","ur":"آرڈر کا بل"},{"a":"اكتب اسمك","en":"Enter your name","fr":"Entrez votre nom","es":"Escribe tu nombre","de":"Gib deinen Namen ein","tr":"Adınızı yazın","ur":"اپنا نام لکھیں"},{"a":"الاسم","en":"Name","fr":"Nom","es":"Nombre","de":"Name","tr":"Ad","ur":"نام"},{"a":"رقم تستلم عليه","en":"Phone number we can reach you on","fr":"Numéro de téléphone pour vous joindre","es":"Número de teléfono de contacto","de":"Telefonnummer für die Zustellung","tr":"Ulaşılabilecek telefon numarası","ur":"رابطے کا فون نمبر"},{"a":"توصيل لبيتي","en":"Deliver to my home","fr":"Livrer chez moi","es":"Entregar en mi casa","de":"Zu mir nach Hause liefern","tr":"Evime teslim et","ur":"میرے گھر ڈیلیوری"},{"a":"استلام من المحل","en":"Pick up from the store","fr":"Retrait en boutique","es":"Recoger en tienda","de":"Im Geschäft abholen","tr":"Mağazadan teslim al","ur":"دکان سے وصول کریں"},{"a":"ملاحظات","en":"Notes","fr":"Remarques","es":"Notas","de":"Hinweise","tr":"Notlar","ur":"نوٹس"},{"a":"(اختياري)","en":"(optional)","fr":"(facultatif)","es":"(opcional)","de":"(optional)","tr":"(isteğe bağlı)","ur":"(اختیاری)"},{"a":"مثال: الدور أو علامة مميزة","en":"Example: floor or a landmark","fr":"Exemple : étage ou point de repère","es":"Ejemplo: piso o un punto de referencia","de":"Beispiel: Etage oder Orientierungspunkt","tr":"Örnek: kat veya belirgin bir işaret","ur":"مثال: منزل یا کوئی نشانی"},{"a":"من فضلك اكتب اسمك","en":"Please enter your name","fr":"Veuillez saisir votre nom","es":"Por favor, escribe tu nombre","de":"Bitte gib deinen Namen ein","tr":"Lütfen adınızı yazın","ur":"براہ کرم اپنا نام لکھیں"},{"a":"اكتب رقم موبايل صحيح تستلم عليه (11 رقم يبدأ بـ 01)","en":"Enter a valid mobile number to receive the order (11 digits starting with 01)","fr":"Saisissez un numéro de mobile valide (11 chiffres commençant par 01)","es":"Escribe un número móvil válido (11 dígitos que empiezan por 01)","de":"Gib eine gültige Handynummer ein (11 Ziffern, beginnend mit 01)","tr":"Geçerli bir cep numarası yazın (01 ile başlayan 11 hane)","ur":"درست موبائل نمبر لکھیں (11 ہندسے، 01 سے شروع)"},{"a":"حدد موقعك أولاً: اضغط «استخدم موقعي الحالي» أو الصق الإحداثيات","en":"Set your location first: tap “Use my current location” or paste the coordinates","fr":"Définissez d’abord votre position : appuyez sur « Utiliser ma position actuelle » ou collez les coordonnées","es":"Indica primero tu ubicación: toca «Usar mi ubicación actual» o pega las coordenadas","de":"Lege zuerst deinen Standort fest: Tippe auf „Meinen aktuellen Standort verwenden“ oder füge die Koordinaten ein","tr":"Önce konumunuzu belirleyin: “Mevcut konumumu kullan”a dokunun veya koordinatları yapıştırın","ur":"پہلے لوکیشن طے کریں: «میری موجودہ لوکیشن استعمال کریں» دبائیں یا کوآرڈینیٹس پیسٹ کریں"},{"a":"موقعك خارج نطاق التوصيل","en":"Your location is outside the delivery area","fr":"Votre position est hors de la zone de livraison","es":"Tu ubicación está fuera del área de entrega","de":"Dein Standort liegt außerhalb des Liefergebiets","tr":"Konumunuz teslimat alanının dışında","ur":"آپ کی لوکیشن ڈیلیوری کے دائرے سے باہر ہے"},{"a":"فاتورة طلب","en":"Order invoice","fr":"Facture de commande","es":"Factura de pedido","de":"Bestellrechnung","tr":"Sipariş faturası","ur":"آرڈر کا بل"},{"a":"تم تجهيز طلبك","en":"Your order is ready","fr":"Votre commande est prête","es":"Tu pedido está listo","de":"Deine Bestellung ist fertig","tr":"Siparişiniz hazırlandı","ur":"آپ کا آرڈر تیار ہے"},{"a":"رقم الطلب:","en":"Order no.:","fr":"N° de commande :","es":"N.º de pedido:","de":"Bestellnr.:","tr":"Sipariş no:","ur":"آرڈر نمبر:"},{"a":"بيانات العميل","en":"Customer details","fr":"Informations client","es":"Datos del cliente","de":"Kundendaten","tr":"Müşteri bilgileri","ur":"گاہک کی تفصیل"},{"a":"رقم الاستلام","en":"Contact number","fr":"Numéro de contact","es":"Número de contacto","de":"Kontaktnummer","tr":"İletişim numarası","ur":"رابطہ نمبر"},{"a":"طريقة الاستلام","en":"Receiving method","fr":"Mode de réception","es":"Método de recepción","de":"Empfangsart","tr":"Teslim alma yöntemi","ur":"وصولی کا طریقہ"},{"a":"توصيل للمنزل","en":"Home delivery","fr":"Livraison à domicile","es":"Entrega a domicilio","de":"Lieferung nach Hause","tr":"Eve teslimat","ur":"گھر پر ڈیلیوری"},{"a":"مجاني","en":"Free","fr":"Gratuit","es":"Gratis","de":"Kostenlos","tr":"Ücretsiz","ur":"مفت"},{"a":"تم تحديده على الخريطة","en":"Marked on the map","fr":"Repéré sur la carte","es":"Marcado en el mapa","de":"Auf der Karte markiert","tr":"Haritada işaretlendi","ur":"نقشے پر نشان زد"},{"a":"موقع المحل","en":"Store location","fr":"Emplacement de la boutique","es":"Ubicación de la tienda","de":"Standort des Geschäfts","tr":"Mağaza konumu","ur":"دکان کی لوکیشن"},{"a":"افتح في خرائط جوجل","en":"Open in Google Maps","fr":"Ouvrir dans Google Maps","es":"Abrir en Google Maps","de":"In Google Maps öffnen","tr":"Google Haritalar’da aç","ur":"گوگل میپس میں کھولیں"},{"a":"الأصناف (","en":"Items (","fr":"Articles (","es":"Artículos (","de":"Artikel (","tr":"Ürünler (","ur":"اشیاء ("},{"a":"شكراً لثقتكم","en":"Thank you for your trust","fr":"Merci de votre confiance","es":"Gracias por tu confianza","de":"Danke für dein Vertrauen","tr":"Güveniniz için teşekkürler","ur":"آپ کے اعتماد کا شکریہ"},{"a":"إرسال الطلب عبر واتساب","en":"Send the order via WhatsApp","fr":"Envoyer la commande via WhatsApp","es":"Enviar el pedido por WhatsApp","de":"Bestellung über WhatsApp senden","tr":"Siparişi WhatsApp ile gönder","ur":"آرڈر واٹس ایپ پر بھیجیں"},{"a":"طباعة / حفظ PDF","en":"Print / Save PDF","fr":"Imprimer / Enregistrer en PDF","es":"Imprimir / Guardar PDF","de":"Drucken / als PDF speichern","tr":"Yazdır / PDF kaydet","ur":"پرنٹ / PDF محفوظ کریں"},{"a":"مشاركة","en":"Share","fr":"Partager","es":"Compartir","de":"Teilen","tr":"Paylaş","ur":"شیئر کریں"},{"a":"طلب جديد","en":"New order","fr":"Nouvelle commande","es":"Nuevo pedido","de":"Neue Bestellung","tr":"Yeni sipariş","ur":"نیا آرڈر"},{"a":"لو ما فتحش الواتساب، اضغط الزر الأخضر لإرسال الطلب.","en":"If WhatsApp did not open, tap the green button to send the order.","fr":"Si WhatsApp ne s’est pas ouvert, appuyez sur le bouton vert pour envoyer la commande.","es":"Si WhatsApp no se abrió, toca el botón verde para enviar el pedido.","de":"Falls WhatsApp sich nicht geöffnet hat, tippe auf die grüne Taste, um die Bestellung zu senden.","tr":"WhatsApp açılmadıysa siparişi göndermek için yeşil düğmeye dokunun.","ur":"اگر واٹس ایپ نہ کھلے تو آرڈر بھیجنے کے لیے سبز بٹن دبائیں۔"},{"a":"كيف أثبّت؟","en":"How do I install it?","fr":"Comment l’installer ?","es":"¿Cómo instalo?","de":"Wie installiere ich?","tr":"Nasıl yüklerim?","ur":"انسٹال کیسے کریں؟"},{"a":"حمّل تطبيق المتجر لأندرويد","en":"Download the store app for Android","fr":"Téléchargez l’application de la boutique pour Android","es":"Descarga la app de la tienda para Android","de":"Lade die Shop-App für Android herunter","tr":"Android için mağaza uygulamasını indirin","ur":"اینڈرائیڈ کے لیے اسٹور ایپ ڈاؤن لوڈ کریں"},{"a":"طلب","en":"Order","fr":"Commande","es":"Pedido","de":"Bestellung","tr":"Sipariş","ur":"آرڈر"}];
+  const BUILT=['en','fr','es','de','tr','ur'];
+  const AR=/[\u0600-\u06FF]/;
+  const LS=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+  const LSET=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+
+  /* ---- زر اختيار اللغة ---- */
+  const OPTS=[['auto','🌐 Auto'],['ar','العربية'],['en','English'],['fr','Français'],['es','Español'],['de','Deutsch'],['tr','Türkçe'],['ur','اردو']];
+  function addSwitcher(){
+    const sel=document.createElement('select');
+    sel.setAttribute('aria-label','Language');
+    sel.style.cssText='display:block;margin:18px auto 110px;border:1px solid #cfd8cf;background:#fff;color:#1b261c;border-radius:20px;padding:8px 14px;font-size:14px;direction:ltr';
+    const cur=LS('VEG_LANG')||'auto';
+    sel.innerHTML=OPTS.map(o=>'<option value="'+o[0]+'"'+(o[0]===cur?' selected':'')+'>'+o[1]+'</option>').join('');
+    sel.onchange=()=>{LSET('VEG_LANG',sel.value);location.reload()};
+    document.body.appendChild(sel);
+  }
+  addSwitcher();
+  if(LANG==='ar')return;
+
+  /* ---- قاموس الواجهة ---- */
+  const useDict=BUILT.indexOf(LANG)>-1;
+  const MAP=new Map();            // عربي -> مترجم
+  if(useDict) DICT.forEach(d=>MAP.set(d.a,d[LANG]));
+  const CK='VEG_TR_'+LANG;
+  let cache={}; try{cache=JSON.parse(LS(CK)||'{}')}catch(e){}
+  const saveCache=()=>LSET(CK,JSON.stringify(cache));
+
+  /* ---- ترجمة آلية (أسماء الأصناف والأقسام واللغات غير المضمّنة) ---- */
+  const q=[]; let running=0, pending=new Set();
+  async function mt(text,sl){
+    sl=sl||'ar';
+    try{
+      const u='https://translate.googleapis.com/translate_a/single?client=gtx&sl='+sl+'&tl='+encodeURIComponent(LANG)+'&dt=t&q='+encodeURIComponent(text);
+      const r=await fetch(u); if(r.ok){const j=await r.json(); const t=(j[0]||[]).map(x=>x[0]).join(''); if(t) return t}
+    }catch(e){}
+    try{
+      const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+sl+'|'+encodeURIComponent(LANG));
+      if(r.ok){const j=await r.json(); const t=j&&j.responseData&&j.responseData.translatedText; if(t&&!/MYMEMORY|QUERY LENGTH/i.test(t)) return t}
+    }catch(e){}
+    return '';
+  }
+  function pump(){
+    while(running<4&&q.length){
+      const job=q.shift(), name=job[0]; running++;
+      mt(job[1],job[2]).then(t=>{ if(t){cache[name]=t; saveCache(); schedule()} }).finally(()=>{running--; pending.delete(name); pump()});
+    }
+  }
+  function want(name,src,sl){
+    name=(name||'').trim(); if(!name||!AR.test(name)) return;
+    if(MAP.has(name)||cache[name]||pending.has(name)) return;
+    pending.add(name); q.push([name,src||name,sl||'ar']); pump();
+  }
+
+  /* ---- تجميع أسماء المتجر ---- */
+  function names(){
+    const out=[];
+    try{
+      if(typeof S!=='undefined'&&S){
+        (S.items||[]).forEach(i=>{ if(i&&i.n){ out.push(i.n); if(i.tr&&i.tr[LANG]) MAP.set(i.n,i.tr[LANG]) } });
+        (S.cats||[]).forEach(c=>{ if(c&&c.n) out.push(c.n) });
+        if(S.allCat&&S.allCat.n) out.push(S.allCat.n);
+        if(S.name) out.push(S.name);
+      }
+    }catch(e){}
+    return out;
+  }
+  window.__trn=n=>MAP.get(n)||cache[n]||'';
+
+  /* ---- استبدال النصوص ---- */
+  let LIST=[], listSig='';
+  function buildList(){
+    const arr=[];
+    if(!useDict) DICT.forEach(d=>want(d.a,d.en,'en'));
+    names().forEach(want);
+    const seen=new Set();
+    names().forEach(n=>{ n=(n||'').trim(); const t=MAP.get(n)||cache[n]; if(t&&!seen.has(n)){seen.add(n);arr.push([n,t])} });
+    MAP.forEach((t,a)=>{ if(!seen.has(a)){seen.add(a);arr.push([a,t])} });
+    Object.keys(cache).forEach(a=>{ if(!seen.has(a)){seen.add(a);arr.push([a,cache[a]])} });
+    arr.sort((x,y)=>y[0].length-x[0].length);
+    LIST=arr;
+  }
+  function rep(str,a,to){
+    let out='',i=0,idx;
+    const f=AR.test(a[0]), l=AR.test(a[a.length-1]);
+    while((idx=str.indexOf(a,i))>-1){
+      const b=idx>0?str[idx-1]:'', n=str[idx+a.length]||'';
+      if((f&&b&&AR.test(b))||(l&&n&&AR.test(n))){ out+=str.slice(i,idx+a.length); }
+      else{ out+=str.slice(i,idx)+to; }
+      i=idx+a.length;
+    }
+    return out+str.slice(i);
+  }
+  const CUR=/(\d)(\s*)ج(?![\u0600-\u06FF])/g;
+  const DEC=(LANG==='en'||LANG==='ur');
+  function tr(s){
+    if(!s||!AR.test(s)) return s;
+    let r=s;
+    for(let k=0;k<LIST.length;k++){ if(r.indexOf(LIST[k][0])>-1) r=rep(r,LIST[k][0],LIST[k][1]); if(!AR.test(r)) break; }
+    r=r.replace(CUR,'$1 EGP');
+    if(DEC) r=r.replace(/(\d),(\d)/g,'$1.$2');
+    return r;
+  }
+  const ATTRS=['placeholder','title','aria-label','alt'];
+  const NS=new WeakMap(), AS=new WeakMap();
+  function walk(root){
+    const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{
+      const p=n.parentNode&&n.parentNode.nodeName;
+      return (p==='SCRIPT'||p==='STYLE'||p==='TEXTAREA'||p==='OPTION'&&n.parentNode.parentNode.getAttribute&&n.parentNode.parentNode.getAttribute('aria-label')==='Language')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
+    const nodes=[]; let n; while((n=tw.nextNode())) nodes.push(n);
+    nodes.forEach(t=>{
+      const v=t.nodeValue, rec=NS.get(t), base=(rec&&v===rec.out)?rec.orig:v;
+      if(!AR.test(base)) return;
+      const w=tr(base); NS.set(t,{orig:base,out:w}); if(w!==v) t.nodeValue=w;
+    });
+    root.querySelectorAll&&root.querySelectorAll('[placeholder],[title],[aria-label],[alt]').forEach(el=>{
+      if(el.getAttribute('aria-label')==='Language') return;
+      let m=AS.get(el); if(!m){m={};AS.set(el,m)}
+      ATTRS.forEach(a=>{
+        const v=el.getAttribute(a); if(!v) return;
+        const rec=m[a], base=(rec&&v===rec.out)?rec.orig:v;
+        if(!AR.test(base)) return;
+        const w=tr(base); m[a]={orig:base,out:w}; if(w!==v) el.setAttribute(a,w);
+      });
+    });
+    if(AR.test(document.title)) document.title=tr(document.title);
+  }
+  let timer=0;
+  function schedule(){ if(timer)return; timer=setTimeout(()=>{timer=0; buildList(); obs.disconnect(); try{walk(document.body)}finally{obs.observe(document.body,CFG)}},60) }
+  const CFG={childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS};
+  const obs=new MutationObserver(schedule);
+  obs.observe(document.body,CFG);
+
+  /* رسائل التنبيه */
+  const _al=window.alert; window.alert=m=>_al.call(window,tr(String(m)));
+  const _cf=window.confirm; window.confirm=m=>_cf.call(window,tr(String(m)));
+
+  schedule();
+  setTimeout(schedule,800); setTimeout(schedule,2500);
+})();
+</script>
+
 </body>
 </html>
