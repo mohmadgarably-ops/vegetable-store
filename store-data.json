@@ -5,7 +5,8 @@
  "logo": "img/579a07858d28a20dd1de557d.png",
  "store": {
   "lat": 30.8700251,
-  "lng": 29.5854586
+  "lng": 29.5854586,
+  "link": "https://goo.gl/maps/Lbez8EkpDUCGmzEh7"
  },
  "fee": {
   "base": 30,
