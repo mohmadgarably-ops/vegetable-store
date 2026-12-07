@@ -340,7 +340,7 @@ const DATA_URL = './store-data.json';
 const DEFAULT_STORE = {
   name:"سوق الخضار", phone:"201001325508", closed:false, logo:"",
   store:{lat:null,lng:null},
-  fee:{base:10,firstKm:1,perKm:5,maxKm:15,minOrder:50},
+  fee:{base:30,firstKm:3,perKm:7,maxKm:15,minOrder:50},
   cats:[{n:'خضار',e:'🥬'},{n:'فواكه',e:'🍎'},{n:'ورقيات وأعشاب',e:'🌿'},{n:'مجمدة',e:'🧊'}],
   banners:[],
   items:[
@@ -471,7 +471,8 @@ function delivery(){
   if(!loc)return extLink?{fee:+S.fee.base,km:null,est:true}:{fee:0,km:null};
   if(S.store.lat==null)return{fee:+S.fee.base,km:null};
   const F=S.fee, km=dist(S.store.lat,S.store.lng,loc.lat,loc.lng);
-  return{fee:Math.round(+F.base+Math.max(0,km-F.firstKm)*F.perKm),km};
+  const zone=+F.firstKm||0, extra=Math.max(0,km-zone);
+  return{fee:Math.round((+F.base||0)+Math.ceil(extra-1e-9)*(+F.perKm||0)),km};
 }
 
 let view='', map=null, mk=null, gpsTried=false, cname='', cphone='', cnote='', extLink='', extOpen=false;
