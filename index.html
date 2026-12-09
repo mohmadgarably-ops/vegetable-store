@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>/*sw-heal*/(function(){try{var V='v5';if(localStorage.getItem('VEG_SWV')!==V&&'serviceWorker' in navigator){localStorage.setItem('VEG_SWV',V);navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update().catch(function(){})}))}).then(function(){return window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}):0}).then(function(){location.reload()})}}catch(e){}})();</script>
 <script>/*i18n-head*/(function(){try{var p=localStorage.getItem('VEG_LANG'),l=(p&&p!=='auto'?p:((navigator.languages&&navigator.languages[0])||navigator.language||'ar')).toLowerCase().split('-')[0];window.__LANG=l;if(l!=='ar'){var d=document.documentElement;d.lang=l;d.dir=(['ur','fa','he','ps','sd','ku'].indexOf(l)>-1)?'rtl':'ltr'}}catch(e){window.__LANG='ar'}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#16A34A">
@@ -468,13 +469,26 @@ document.addEventListener('click',e=>{
 $('#q').oninput=render;
 
 function dist(a,b,c,d){const r=x=>x*Math.PI/180,h=Math.sin(r(c-a)/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(r(d-b)/2)**2;return 12742*Math.asin(Math.sqrt(h))}
+const roadCache={};
+function roadKm(a,b,c,d){
+  const key=[a,b,c,d].map(x=>(+x).toFixed(5)).join(',');
+  if(key in roadCache) return roadCache[key];
+  roadCache[key]=null;
+  fetch('https://router.project-osrm.org/route/v1/driving/'+b+','+a+';'+d+','+c+'?overview=false')
+    .then(r=>r.json()).then(j=>{const m=j&&j.routes&&j.routes[0]&&j.routes[0].distance; roadCache[key]=m?m/1000:-1; try{upd()}catch(e){}})
+    .catch(()=>{roadCache[key]=-1;try{upd()}catch(e){}});
+  return null;
+}
 function delivery(){
   if(pick)return{fee:0,km:null};
   if(!loc)return extLink?{fee:+S.fee.base,km:null,est:true}:{fee:0,km:null};
   if(S.store.lat==null)return{fee:+S.fee.base,km:null};
-  const F=S.fee, km=dist(S.store.lat,S.store.lng,loc.lat,loc.lng);
+  const F=S.fee, straight=dist(S.store.lat,S.store.lng,loc.lat,loc.lng);
+  const rk=roadKm(S.store.lat,S.store.lng,loc.lat,loc.lng);
+  const road=rk>0&&rk>=straight*0.9;
+  const km=road?rk:straight*1.3;          // مسافة الطريق الفعلية، وإن تعذّرت: الخط المستقيم × 1.3
   const zone=+F.firstKm||0, extra=Math.max(0,km-zone);
-  return{fee:Math.round((+F.base||0)+Math.ceil(extra-1e-9)*(+F.perKm||0)),km};
+  return{fee:Math.round((+F.base||0)+Math.ceil(extra-1e-9)*(+F.perKm||0)),km,road};
 }
 
 let view='', map=null, mk=null, gpsTried=false, cname='', cphone='', cnote='', extLink='', extOpen=false;
@@ -631,7 +645,7 @@ function checkout(){
       (pick?`🏬 استلام من المحل\n`+(storeLink()?`📍 موقع المحل: ${storeLink()}\n`:''):`📍 الموقع: ${lk}\n`)+`──────────────\n`;
     its2.forEach((i,k)=>{m+=`${k+1}) ${i.n}: ${fq(i,cart[i.id])} = ${money(cost(i))}\n`});
     const fee=pick?0:D.fee;
-    m+=`──────────────\nالمجموع: ${money(sub)}\nالتوصيل: ${pick?'مجاني':money(fee)+(D.est?' (تقريبي)':'')}\n*الإجمالي: ${money(sub+fee)}*`+(x?`\n📝 ملاحظات: ${x}`:'');
+    m+=`──────────────\nالمجموع: ${money(sub)}\nالتوصيل: ${pick?'مجاني':money(fee)+(D.est?' (تقريبي)':'')+(D.km!=null?' — '+D.km.toFixed(1)+' كم'+(D.road?'':' (تقديري)'):'')}\n*الإجمالي: ${money(sub+fee)}*`+(x?`\n📝 ملاحظات: ${x}`:'');
     const wa='https://wa.me/'+String(S.phone||'').replace(/\D/g,'')+'?text='+encodeURIComponent(m);
     showInvoice({no,date:dstr,name:n,phone:ph,pick,sl:pick?storeLink():'',note:x,sub,fee,est:!!D.est,
       lines:its2.map(i=>({n:i.n,q:fq(i,cart[i.id]),pr:money(i.p)+' '+ul(i),t:money(cost(i))}))},wa,m);
@@ -799,26 +813,77 @@ loadStore();
   if(useDict) DICT.forEach(d=>MAP.set(d.a,d[LANG]));
   const CK='VEG_TR2_'+LANG;
   let cache={}; try{cache=JSON.parse(LS(CK)||'{}')}catch(e){}
+  Object.keys(cache).forEach(k=>{ if(!good(k,cache[k])) delete cache[k] });
   const saveCache=()=>LSET(CK,JSON.stringify(cache));
+  /* ---- تعريب حرفي (إنجليزي معرّب) لأسماء الأصناف ---- */
+  const TL_GLOS=[["طماطم","Tamatem"],["خيار","Khiar"],["بطاطس","Batatis"],["بطاطا","Batata"],["بصل","Basal"],["ثوم","Tom"],["جزر","Gazar"],["فلفل","Felfel"],["باذنجان","Betengan"],["كوسه","Kossa"],["كوسة","Kossa"],["كرنب","Koronb"],["قرنبيط","Qarnabit"],["خس","Khass"],["جرجير","Gargir"],["بقدونس","Baqdones"],["كزبره","Kozbara"],["كزبرة","Kozbara"],["شبت","Shabat"],["نعناع","Naana"],["ريحان","Rayhan"],["سبانخ","Sabanekh"],["ملوخيه","Molokheya"],["ملوخية","Molokheya"],["بامية","Bamya"],["بامیه","Bamya"],["فاصوليا","Fasolia"],["بسله","Besella"],["بسلة","Besella"],["ذره","Dora"],["ذرة","Dora"],["قرع","Qar3"],["لفت","Left"],["فجل","Fegl"],["بنجر","Bangar"],["كرفس","Karafs"],["بروكلي","Broccoli"],["ملفوف","Malfouf"],["رومي","Rumi"],["حار","Har"],["زنجبيل","Zangabeel"],["كركم","Korkom"],["سبانخ","Sabanekh"],["بطيخ","Battikh"],["شمام","Shammam"],["مانجو","Mango"],["مانجا","Manga"],["موز","Moz"],["تفاح","Toffah"],["برتقال","Bortoqal"],["يوسفي","Yosefi"],["ليمون","Lamoon"],["جوافه","Guava"],["جوافة","Guava"],["رمان","Romman"],["عنب","Enab"],["فراوله","Farawla"],["فراولة","Farawla"],["خوخ","Khokh"],["مشمش","Mishmish"],["برقوق","Barqoq"],["كمثري","Kommetra"],["كمثرى","Kommetra"],["تين","Teen"],["بلح","Balah"],["رطب","Rotab"],["تمر","Tamr"],["اناناس","Ananas"],["أناناس","Ananas"],["كيوي","Kiwi"],["بابايا","Papaya"],["كنتالوب","Cantaloupe"],["جريب","Grape"],["فروت","Fruit"],["كانتلوب","Cantaloupe"],["بلدي","Baladi"],["صوب","Sob"],["احمر","Ahmar"],["أحمر","Ahmar"],["اخضر","Akhdar"],["أخضر","Akhdar"],["اصفر","Asfar"],["أصفر","Asfar"],["ابيض","Abyad"],["أبيض","Abyad"],["اسود","Aswad"],["أسود","Aswad"],["طازج","Tazag"],["طازجه","Tazga"],["طازجة","Tazga"],["مجمد","Mogamad"],["مجمده","Mogamada"],["مجمدة","Mogamada"],["مستورد","Mostawrad"],["تحمير","Tahmeer"],["مفصصه","Mofassasa"],["مفصصة","Mofassasa"],["سكري","Sokkari"],["عسلي","Asali"],["طبق","Tabaq"],["حبه","Habba"],["حبة","Habba"],["علبه","Elba"],["علبة","Elba"],["ربطه","Rabta"],["ربطة","Rabta"],["قطعه","Qet3a"],["قطعة","Qet3a"],["كيلو","Kilo"],["جرام","g"],["جم","g"],["كجم","kg"],["لتر","L"],["فول","Foul"],["عدس","Adas"],["حمص","Hommos"],["ارز","Roz"],["أرز","Roz"],["سكر","Sokkar"],["جوز","Goz"],["هند","Hend"],["لوز","Loz"],["زبيب","Zabib"],["قشطه","Eshta"],["قشطة","Eshta"],["عيش","Aish"],["خبز","Khobz"],["لبن","Laban"],["جبنه","Gebna"],["جبنة","Gebna"],["بيض","Beid"],["عسل","Asal"],["زيت","Zeit"],["زيتون","Zaytoun"],["مخلل","Mekhalel"],["ورق","Waraq"],["و","wa"],["مع","Ma3"],["من","Min"],["في","Fi"],["نص","Nos"],["نصف","Nos"],["ربع","Rob3"],["كبير","Kebir"],["صغير","Soghayar"],["وسط","Wasat"],["جديد","Gedid"],["فريش","Fresh"],["عضوي","Odwi"],["ممتاز","Momtaz"],["اسباني","Spani"],["اسبانى","Spani"],["صيني","Sini"],["لبناني","Lebnani"],["تركي","Torki"],["سوداني","Sudani"],["فلسطيني","Falastini"],["مصري","Masri"],["بلح","Balah"],["سلطه","Salata"],["سلطة","Salata"],["شيبسي","Chipsy"]];
+  const dia=/[\u064B-\u065F\u0670\u0640]/g;
+  const nrm=w=>w.replace(dia,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ک/g,'ك').replace(/ی/g,'ي').replace(/ہ|ھ/g,'ه');
+  const GL={}; TL_GLOS.forEach(p=>{GL[nrm(p[0])]=p[1]});
+  const CM={'ب':'b','ت':'t','ث':'th','ج':'g','ح':'h','خ':'kh','د':'d','ذ':'z','ر':'r','ز':'z','س':'s','ش':'sh','ص':'s','ض':'d','ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','ء':'','پ':'b','چ':'ch','ڤ':'v','گ':'g'};
+  const VW={'ا':1,'و':1,'ي':1,'ى':1,'أ':1,'إ':1,'آ':1,'ئ':1,'ؤ':1};
+  function tlWord(w0){
+    let w=nrm(w0); if(!w) return w0;
+    if(GL[w]) return GL[w];
+    let pre='';
+    if(w.length>3 && w.indexOf('ال')===0){ const r=w.slice(2); if(GL[r]) return 'El '+GL[r]; pre='El '; w=r }
+    if(w.length>2 && w[0]==='و' && GL[w.slice(1)]) return 'wa '+GL[w.slice(1)];
+    const L=[...w], out=[]; const isC=c=>c&&CM[c]!==undefined;
+    for(let i=0;i<L.length;i++){
+      const c=L[i], p=L[i-1], n=L[i+1];
+      if(c==='ا'||c==='أ'||c==='آ'){ out.push((i===0||c==='آ'||!isC(p))?'a':'a'); continue }
+      if(c==='إ'){ out.push('e'); continue }
+      if(c==='و'){ out.push((i===0||(n&&VW[n]))?'w':(i===L.length-1||!isC(n)?'o':'o')); continue }
+      if(c==='ي'){ out.push((i===0||(n&&VW[n]))?'y':'i'); continue }
+      if(c==='ى'){ out.push('a'); continue }
+      if(c==='ئ'){ out.push('e'); continue }
+      if(c==='ؤ'){ out.push('o'); continue }
+      if(c==='ه'&&i===L.length-1&&i>0&&isC(p)){ out.push('a'); continue }
+      if(isC(c)){
+        out.push(CM[c]);
+        if(c==='ع'&&n&&isC(n)) {}
+        if(isC(n)&&i<L.length-2+1&&i!==L.length-1&&!(i===L.length-2&&n==='ه')) out.push('a');
+        continue;
+      }
+      out.push(c);
+    }
+    let r=out.join('').replace(/aa+/g,'a').replace(/^a(?=[^aeiou])/,'a');
+    return pre+r.charAt(0).toUpperCase()+r.slice(1);
+  }
+  function translit(str){
+    return String(str||'').replace(/[\u0600-\u06FF]+/g,m=>tlWord(m)).replace(/([A-Za-z])(\d)/g,'$1 $2').replace(/(\d)([A-Za-z])/g,'$1 $2').replace(/\s+/g,' ').trim();
+  }
+
 
   /* ---- ترجمة آلية (أسماء الأصناف والأقسام واللغات غير المضمّنة) ---- */
   const q=[]; let running=0, pending=new Set();
+  function good(src,t){
+    if(!t||typeof t!=='string') return false;
+    t=t.trim();
+    if(!t||t===src||/mymemory|query length|invalid|warning/i.test(t)) return false;
+    if(!/[A-Za-z\u00C0-\u024F\u0400-\u04FF\u0600-\u06FF\u0900-\u097F\u0E00-\u0E7F\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]/.test(t)) return false;   // لازم يحتوي حروف وليس أرقاماً فقط
+    const dg=(src.match(/\d+/g)||[]);                       // الأرقام في الاسم الأصلي (مثل 400) يجب أن تبقى
+    for(const d of dg){ if(t.indexOf(d)<0 && t.indexOf(d.replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]))<0) return false }
+    if(LANG!=='ar' && AR.test(t) && ['ur','fa','ar','ps','sd','he'].indexOf(LANG)<0) return false;
+    return true;
+  }
   async function mt(text,sl){
     sl=sl||'ar';
+    const tl=encodeURIComponent(LANG), qq=encodeURIComponent(text);
     try{
-      const u='https://translate.googleapis.com/translate_a/single?client=gtx&sl='+sl+'&tl='+encodeURIComponent(LANG)+'&dt=t&q='+encodeURIComponent(text);
-      const r=await fetch(u); if(r.ok){const j=await r.json(); const t=(j[0]||[]).map(x=>x[0]).join(''); if(t) return t}
+      const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl='+sl+'&tl='+tl+'&dt=t&q='+qq);
+      if(r.ok){const j=await r.json(); const t=(j[0]||[]).map(x=>x[0]).join(''); if(good(text,t)) return t}
     }catch(e){}
     try{
-      const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+sl+'|'+encodeURIComponent(LANG));
-      if(r.ok){const j=await r.json(); const t=j&&j.responseData&&j.responseData.translatedText; if(t&&!/MYMEMORY|QUERY LENGTH/i.test(t)) return t}
+      const r=await fetch('https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl='+sl+'&tl='+tl+'&q='+qq);
+      if(r.ok){const j=await r.json(); let t=Array.isArray(j)?j[0]:''; if(Array.isArray(t)) t=t[0]; if(good(text,t)) return t}
     }catch(e){}
     return '';
   }
   function pump(){
     while(running<4&&q.length){
       const job=q.shift(), name=job[0]; running++;
-      mt(job[1],job[2]).then(t=>{ if(t&&/\p{L}/u.test(t)&&!AR.test(t)){cache[name]=t; saveCache(); schedule()} }).finally(()=>{running--; pending.delete(name); pump()});
+      mt(job[1],job[2]).then(t=>{ if(t){cache[name]=t; saveCache(); schedule()} }).finally(()=>{running--; pending.delete(name); pump()});
     }
   }
   function want(name,src,sl){
@@ -827,75 +892,29 @@ loadStore();
     pending.add(name); q.push([name,src||name,sl||'ar']); pump();
   }
 
-
-  /* ---- كتابة حرفية (انجليزي معرّب) لأسماء الأصناف والأقسام ---- */
-  const TLM={'ا':'a','أ':'a','إ':'e','آ':'aa','ٱ':'a','ء':'','ئ':'e','ؤ':'o','ب':'b','ت':'t','ث':'th','ج':'g','ح':'h','خ':'kh','د':'d','ذ':'z','ر':'r','ز':'z','س':'s','ش':'sh','ص':'s','ض':'d','ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','ة':'a','ى':'a','پ':'b','چ':'ch','ڤ':'v','گ':'g'};
-  const VOW=new Set(['ا','أ','إ','آ','ٱ','ى','ة','و','ي','ئ','ؤ']);
-  const DIAC=/[\u064B-\u065F\u0670\u0640]/g;
-  const HIN={'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'};
-  function tlWord(w){
-    w=w.replace(DIAC,'');
-    let pre='';
-    if(w.length>3&&w.indexOf('ال')===0){pre='El-'; w=w.slice(2)}
-    const ch=Array.from(w), toks=[];
-    for(let i=0;i<ch.length;i++){
-      const c=ch[i], nx=ch[i+1]||'', pv=ch[i-1]||'';
-      let o,v=false;
-      if(c==='و'){
-        if(i===0||VOW.has(pv)||nx==='ا'){o='w';v=true}
-        else if(i===ch.length-1||VOW.has(nx)){o='o';v=true}
-        else{o='o';v=true}
-      }else if(c==='ي'){
-        if(i===0&&nx&&!VOW.has(nx)){o='y';v=false}
-        else if(i===0){o='y';v=true}
-        else if(nx==='ا'||nx===''||!VOW.has(nx)){o='i';v=true}
-        else{o='y';v=true}
-      }else if(c==='ا'||c==='أ'||c==='إ'||c==='آ'||c==='ٱ'||c==='ى'||c==='ة'){
-        o=TLM[c];v=true;
-        if(c==='ا'&&i>0&&(pv==='ا')) o='';
-      }else if(c==='ع'){o='a';v=true}else if(TLM[c]!==undefined){o=TLM[c];v=false}
-      else if(HIN[c]){o=HIN[c];v=true}
-      else{o=c;v=true}
-      toks.push({o:o,v:v});
-    }
-    let out='';
-    for(let i=0;i<toks.length;i++){
-      const skipNG=(toks[i].o==='g'&&toks[i-1]&&toks[i-1].o==='n'&&i>1&&toks[i-2].v);
-      if(i>0&&!toks[i].v&&!toks[i-1].v&&toks[i].o&&toks[i-1].o&&!skipNG) out+='a';
-      out+=toks[i].o;
-    }
-    out=out.replace(/(.)\1{2,}/g,'$1$1');
-    if(!out) return '';
-    return pre+out.charAt(0).toUpperCase()+out.slice(1);
-  }
-  function translit(str){
-    return String(str).replace(/(^|[^\u0600-\u06FF])(جم|جرام|غرام)(?![\u0600-\u06FF])/g,'$1g').replace(/(^|[^\u0600-\u06FF])(كجم|كيلو)(?![\u0600-\u06FF])/g,'$1kg').replace(/[\u0600-\u06FF\u0750-\u077F]+/g,m=>tlWord(m)).replace(/\s+/g,' ').trim();
-  }
-  window.__translit=translit;
-
   /* ---- تجميع أسماء المتجر ---- */
   function names(){
     const out=[];
     try{
       if(typeof S!=='undefined'&&S){
-        const put=n=>{ n=(n||'').trim(); if(n&&AR.test(n)&&!MAP.has(n)){ const t=translit(n); if(t&&!AR.test(t)) MAP.set(n,t) } };
-        (S.items||[]).forEach(i=>{ if(i&&i.n){ out.push(i.n); if(i.tr&&i.tr[LANG]) MAP.set(i.n,i.tr[LANG]); else put(i.n) } });
-        (S.cats||[]).forEach(c=>{ if(c&&c.n){ out.push(c.n); put(c.n) } });
-        if(S.allCat&&S.allCat.n){ out.push(S.allCat.n); put(S.allCat.n) }
-        if(S.name){ out.push(S.name); put(S.name) }
+        (S.items||[]).forEach(i=>{ if(i&&i.n){ out.push(i.n); if(i.tr&&i.tr[LANG]) MAP.set(i.n,i.tr[LANG]); else if(LANG!=='ur'&&!MAP.has(i.n)) MAP.set(i.n,translit(i.n)) } });
+        (S.cats||[]).forEach(c=>{ if(c&&c.n) out.push(c.n) });
+        if(S.allCat&&S.allCat.n) out.push(S.allCat.n);
+        if(S.name) out.push(S.name);
       }
     }catch(e){}
     return out;
   }
-  window.__trn=n=>MAP.get(n)||cache[n]||'';
+  window.__trn=n=>MAP.get(n)||cache[n]||(LANG!=='ur'?translit(n):'');
 
   /* ---- استبدال النصوص ---- */
   let LIST=[], listSig='';
   function buildList(){
     const arr=[];
     if(!useDict) DICT.forEach(d=>want(d.a,d.en,'en'));
+    names().forEach(want);
     const seen=new Set();
-    names().forEach(n=>{ n=(n||'').trim(); const t=MAP.get(n)||cache[n]; if(t&&!seen.has(n)){seen.add(n);arr.push([n,t])} });
+    names().forEach(n=>{ n=(n||'').trim(); const t=MAP.get(n)||cache[n]||(LANG!=='ur'?translit(n):''); if(t&&!seen.has(n)){seen.add(n);arr.push([n,t])} });
     MAP.forEach((t,a)=>{ if(!seen.has(a)){seen.add(a);arr.push([a,t])} });
     Object.keys(cache).forEach(a=>{ if(!seen.has(a)){seen.add(a);arr.push([a,cache[a]])} });
     arr.sort((x,y)=>y[0].length-x[0].length);
