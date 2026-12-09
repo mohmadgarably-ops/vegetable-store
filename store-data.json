@@ -47,7 +47,7 @@
    "link": "عروض"
   },
   {
-   "img": "img/cc43b46acb43c8182359ade2.jpg",
+   "img": "img/1eb0e532a510732d065f8342.jpg",
    "link": "عروض"
   },
   {
@@ -63,7 +63,7 @@
    "link": "p:i1795467486535"
   },
   {
-   "img": "img/c93ced8cb17fadbe1ac3bdd4.jpg",
+   "img": "img/97056de5f2a70b1b9ee0367b.jpg",
    "link": "فواكه"
   },
   {
@@ -1581,5 +1581,6 @@
   "mode": "all"
  },
  "bgDim": 0.35,
- "feeV2": 1
+ "feeV2": 1,
+ "bg": "img/0201e4f64044327533d24c82.jpg"
 }
