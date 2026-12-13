@@ -1,0 +1,25 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>حسابات العملاء</title>
+<style>body{font-family:system-ui;max-width:600px;margin:auto;padding:16px}button{font:inherit;padding:10px 16px;margin:4px 0;border:0;border-radius:8px;background:#2e7d32;color:#fff}.c{border:1px solid #ccc;border-radius:10px;padding:12px;margin:10px 0}</style></head><body>
+<h2>حسابات منتظرة التفعيل</h2><p>قبل التفعيل: اتأكد إن رسالة الواتساب جاية من نفس الرقم، وإن الرمز مطابق.</p>
+<button id="in">دخول صاحب المتجر</button><div id="list"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+const L=document.getElementById('list'), B=document.getElementById('in');
+if(!window.FB_CFG){L.textContent='أضف إعدادات Firebase في firebase-config.js الأول.';B.hidden=true}
+else{
+  firebase.initializeApp(FB_CFG); const auth=firebase.auth(), db=firebase.firestore(); let off;
+  B.onclick=()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+  auth.onAuthStateChanged(u=>{ off&&off(); if(!u)return; B.hidden=true;
+    off=db.collection('users').where('verified','==',false).onSnapshot(q=>{
+      L.textContent=q.empty?'مفيش حسابات منتظرة.':'';
+      q.forEach(d=>{const x=d.data(), c=document.createElement('div'); c.className='c';
+        c.textContent=`${x.name} — ${x.phone} — الرمز: ${x.code} `;
+        const b=document.createElement('button'); b.textContent='تفعيل'; b.onclick=()=>d.ref.update({verified:true});
+        c.append(document.createElement('br'),b); L.append(c)});
+    },()=>{L.textContent='الحساب ده مش حساب صاحب المتجر.'});
+  });
+}
+</script></body></html>
